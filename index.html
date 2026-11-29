@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jake Arkwright · Track Season 2026/27</title>
+<title>Training Diary · Jake Arkwright</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -108,6 +108,21 @@ table.data tr:last-child td{border-bottom:0}
 table.data td.r{text-align:right}
 .vd{font-weight:700}
 .pb-flag{color:var(--bib);font-weight:700}
+/* phases + diary */
+.phasebar{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.phase{flex:1 1 180px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--surface);font-size:14px}
+.phase b{font-family:var(--display);font-size:17px;letter-spacing:.02em;display:block}
+.phase span{color:var(--muted)}
+.phase.now{border:2px solid var(--accent)}
+.phase.done{opacity:.6}
+.phase-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:26px 0 4px;padding-top:12px;border-top:2px solid var(--line)}
+.phase-head h3{font-size:24px}
+.phase-head p{margin:0;color:var(--muted)}
+.logentry{display:grid;grid-template-columns:150px 1fr;gap:14px}
+@media (max-width:640px){.logentry{grid-template-columns:1fr}}
+.logentry .wkd{font-family:var(--display);font-weight:700;font-size:20px}
+.logentry .wkd small{display:block;font-size:15px;color:var(--muted);font-weight:600}
+.logentry ul{margin:0;padding-left:18px}
 /* plan */
 .block-title{display:flex;align-items:center;gap:10px;margin:18px 0 8px}
 .block-title .n{font-family:var(--display);font-weight:700;font-size:15px;color:#fff;background:var(--accent);border-radius:6px;padding:1px 8px}
@@ -145,14 +160,15 @@ footer p{max-width:80ch}
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="eyebrow">Jake Arkwright · 2026/27 track season</div>
-    <h1>Track Season Portal</h1>
-    <p class="lede" id="lede">1500 m focus, building to Albie Thomas and the NSW Masters Championships. Data from Garmin and Strava.</p>
+    <div class="eyebrow">Jake Arkwright</div>
+    <h1>Training Diary</h1>
+    <p class="lede" id="lede">Training, races and fitness since 2022, with the plan for each phase. Data from Garmin and Strava.</p>
+    <div class="phasebar" id="phasebar" aria-label="Training phases"></div>
   </div>
 </header>
 <nav class="lanes" aria-label="Sections">
   <div class="wrap">
-    <a href="#overview">Overview</a><a href="#week">This week</a><a href="#races">Races</a><a href="#plan">Plan</a><a href="#fitness">Fitness</a><a href="#tools">Pace tools</a>
+    <a href="#overview">Overview</a><a href="#week">This week</a><a href="#races">Races</a><a href="#plan">Plan</a><a href="#diary">Diary</a><a href="#fitness">Fitness</a><a href="#tools">Pace tools</a>
   </div>
 </nav>
 <main class="wrap">
@@ -171,7 +187,8 @@ footer p{max-width:80ch}
       <table class="pbtable" id="pb"></table>
     </div>
     <div class="card">
-      <div class="eyebrow">Season targets</div>
+      <div class="eyebrow" id="phase-eyebrow">Current phase</div>
+      <h3 id="phase-name" style="margin:4px 0 6px">–</h3>
       <table class="pbtable" id="targets"></table>
       <p style="margin:10px 0 0;font-size:14px;color:var(--muted)" id="where"></p>
     </div>
@@ -195,9 +212,14 @@ footer p{max-width:80ch}
 </section>
 
 <section id="plan" aria-labelledby="h-plan">
-  <div class="sec-head"><h2 id="h-plan">Season plan</h2>
-    <p>Gym Monday and Thursday mornings, Delta on Tuesday, the 1500 session on Thursday afternoon, rest on Friday, long run on Sunday. Track recoveries are stand or walk because of the afternoon heat: at 28°C and up, add 30 s or wait until your heart rate is under about 125.</p></div>
+  <div class="sec-head"><h2 id="h-plan">Plan</h2>
+    <p>Every phase, one after another. Gym Monday and Thursday mornings, Delta on Tuesday, the key session Thursday afternoon, rest Friday, long run Sunday. In the track season, recoveries are stand or walk because of the afternoon heat: at 28°C and up, add 30 s or wait until your heart rate is under about 125.</p></div>
   <div id="planlist"></div>
+</section>
+
+<section id="diary" aria-labelledby="h-diary">
+  <div class="sec-head"><h2 id="h-diary">Diary</h2><p>One entry per week, newest first, written by the Sunday check-in.</p></div>
+  <div class="grid" id="loglist"></div>
 </section>
 
 <section id="fitness" aria-labelledby="h-fitness">
@@ -276,7 +298,7 @@ const fmtD=(d,opt)=>d.toLocaleDateString("en-AU",opt||{day:"numeric",month:"shor
 
 function boot(DATA){
   $("#updated").textContent="Data updated "+fmtD(D(DATA.updated),{day:"numeric",month:"long",year:"numeric"})+". Refreshed each Sunday evening by the weekly check-in.";
-  overview(DATA); week(DATA); races(DATA); plan(DATA); fitness(DATA); tools();
+  DATA.plan.sort((a,b)=>a.start<b.start?-1:1); phases(DATA); overview(DATA); week(DATA); races(DATA); plan(DATA); diary(DATA); fitness(DATA); tools();
   window.addEventListener("resize",()=>{drawRaces();drawFit();});
   const links=[...document.querySelectorAll("nav.lanes a")];
   const secs=links.map(a=>document.getElementById(a.hash.slice(1)));
@@ -285,25 +307,39 @@ function boot(DATA){
 }
 
 // ---------- overview ----------
-const RACES_AHEAD=[
-  {date:"2026-12-19",name:"Milers III · 1500",where:"The Crest, Bankstown",target:"4:40–4:44"},
-  {date:"2027-02-20",name:"Albie Thomas Mile",where:"The Crest, Bankstown",target:"4:55–5:00"},
-  {date:"2027-02-26",name:"NSW Masters Championships · 1500",where:"SOPAC (M30), 26–28 Feb",target:"4:33–4:38"}];
 function currentWeek(DATA){
   let idx=DATA.plan.findIndex(w=>today>=D(w.start)&&today<=D(w.end));
   if(idx<0) idx= today<D(DATA.plan[0].start)?0:DATA.plan.length-1;
   return idx;
 }
+function currentPhase(DATA){return DATA.phases.find(p=>today>=D(p.start)&&today<=D(p.end))||(today<D(DATA.phases[0].start)?DATA.phases[0]:DATA.phases[DATA.phases.length-1]);}
+function phases(DATA){
+  const cur=currentPhase(DATA),bar=$("#phasebar");
+  DATA.phases.forEach(p=>{const st=D(p.end)<today?" done":(p===cur?" now":"");const el2=h("div",{className:"phase"+st});
+    el2.append(h("b",{textContent:p.name}),h("span",{textContent:fmtD(D(p.start),{month:"short",year:"numeric"})+" – "+fmtD(D(p.end),{month:"short",year:"numeric"})+(p===cur?" · now":"")}));bar.append(el2);});
+}
+function diary(DATA){
+  const root=$("#loglist");const L=(DATA.log||[]).slice().sort((a,b)=>a.week<b.week?1:-1);
+  if(!L.length){root.append(h("p",{className:"card",textContent:"The first entry arrives with the next Sunday check-in."}));return;}
+  L.forEach(e=>{const c=h("div",{className:"card logentry"});const st=D(e.week),en=new Date(st);en.setDate(st.getDate()+6);
+    const left=h("div",{className:"wkd"});left.append(document.createTextNode(fmtD(st)+" – "+fmtD(en)));left.append(h("small",{textContent:(e.km!=null?e.km+" km":"")+(e.note?" · "+e.note:"")}));
+    const ul=h("ul");(e.items||[]).forEach(t=>ul.append(h("li",{textContent:t})));c.append(left,ul);root.append(c);});
+}
 function overview(DATA){
-  const next=RACES_AHEAD.find(r=>D(r.date)>=today)||RACES_AHEAD[RACES_AHEAD.length-1];
+  const UP=(DATA.upcoming||[]).slice().sort((a,b)=>a.date<b.date?-1:1);
+  const next=UP.find(r=>D(r.date)>=today)||UP[UP.length-1];
   const days=Math.round((D(next.date)-today)/864e5);
   $("#cd-days").innerHTML=days+"<small>"+(days===1?"day":"days")+" to go</small>";
   $("#cd-name").textContent=next.name;
-  const kv=$("#cd-kv");[["When",fmtD(D(next.date),{weekday:"short",day:"numeric",month:"short"})],["Where",next.where],["Target",next.target]].forEach(([k,v])=>{kv.append(h("dt",{textContent:k}),h("dd",{textContent:v}));});
+  const kv=$("#cd-kv");[["When",fmtD(D(next.date),{weekday:"short",day:"numeric",month:"short",year:"numeric"})],["Where",next.where],["Target",next.target],["Status",next.status||""]].forEach(([k,v])=>{kv.append(h("dt",{textContent:k}),h("dd",{textContent:v}));});
   const pb=$("#pb");DATA.pbs.forEach(([d,t,r,dt])=>{const tr=pb.insertRow();tr.insertCell().textContent=d;tr.insertCell().textContent=t;tr.insertCell().textContent=r+" · "+D(dt).getFullYear();});
-  const tg=$("#targets");DATA.targets.forEach(([k,v])=>{const tr=tg.insertRow();tr.insertCell().textContent=k;tr.insertCell().textContent=v;tr.insertCell().textContent="";});
+  const ph=currentPhase(DATA);$("#phase-name").textContent=ph.name;
+  const tg=$("#targets");(ph.targets.length?ph.targets:DATA.targets).forEach(([k,v])=>{const tr=tg.insertRow();tr.insertCell().textContent=k;tr.insertCell().textContent=v;tr.insertCell().textContent="";});
   const i=currentWeek(DATA),w=DATA.plan[i];
-  $("#where").textContent="Week "+(i+1)+" of "+DATA.plan.length+" · Block "+w.block+": "+DATA.blocks[w.block]+".";
+  const pw=DATA.plan.filter(x=>x.phase===w.phase),pi=pw.indexOf(w);
+  $("#where").textContent=ph.goal+". Week "+(pi+1)+" of "+pw.length+" · "+DATA.blocks[w.block]+".";
+  const up=$("#cd-kv").parentNode;const later=UP.filter(r=>D(r.date)>D(next.date));
+  if(later.length){const p=h("p",{});p.style.cssText="margin:12px 0 0;font-size:14px;color:var(--muted)";p.textContent="Then: "+later.map(r=>r.name+" ("+fmtD(D(r.date),{day:"numeric",month:"short"})+")").join(" · ");up.append(p);}
 }
 
 // ---------- this week ----------
@@ -316,12 +352,13 @@ function week(DATA){
     {what:"Gym: strength A (AM)",sub:(raceWeek?"Starred exercises only. ":"")+"Optional easy 30–40 min + 6 strides"},
     {what:w.tue,sub:"Delta, Gore Hill (AM)",key:1},
     {what:"Easy 50–60 min",sub:"Conversational"},
-    {what:w.thu,sub:raceWeek?"Track (PM) · no gym today":"Gym B (AM) · track (PM), stand/walk recoveries",key:1,heat:1},
+    {what:w.thu,sub:w.thuSub||(raceWeek?"Track (PM) · no gym today":"Gym B (AM) · track (PM), stand/walk recoveries"),key:1,heat:w.phase==="track26"},
     {what:"Rest",sub:""},
     {what:"Easy 45–60 min",sub:"+ strides"},
     {what:w.sun,sub:"Before 7am"}];
   if(/^Sat/.test(raceDay)) days[5]={what:w.race.split(" · ").slice(1).join(" · "),sub:"Race day",race:1};
   if(/26–28 Feb/.test(raceDay)) {days[4]={what:"Masters Champs (26–28 Feb)",sub:"Check the timetable",race:1};}
+  if(/^Sun/.test(raceDay)) days[6]={what:w.race.split(" · ").slice(1).join(" · "),sub:"Race day",race:1};
   const done={};(DATA.this_week_done||[]).forEach(x=>{(done[x.date]=done[x.date]||[]).push(x);});
   const g=$("#weekgrid");
   days.forEach((d,k)=>{
@@ -395,15 +432,16 @@ function raceTable(){
 
 // ---------- plan ----------
 function plan(DATA){
-  const cur=currentWeek(DATA),root=$("#planlist");let lastBlock=0,wrap;
+  const cur=currentWeek(DATA),root=$("#planlist");let lastBlock=0,lastPhase="",wrap,blockNo=0;
   DATA.plan.forEach((w,i)=>{
-    if(w.block!==lastBlock){lastBlock=w.block;root.append(h("div",{className:"block-title"},[h("span",{className:"n",textContent:"Block "+w.block}),h("h3",{textContent:DATA.blocks[w.block]})]));wrap=h("div",{className:"weeks"});root.append(wrap);}
+    if(w.phase!==lastPhase){lastPhase=w.phase;blockNo=0;lastBlock=0;const p=DATA.phases.find(x=>x.id===w.phase);const hd=h("div",{className:"phase-head"});hd.append(h("h3",{textContent:p.name}),h("p",{textContent:fmtD(D(p.start),{day:"numeric",month:"short",year:"numeric"})+" – "+fmtD(D(p.end),{day:"numeric",month:"short",year:"numeric"})+" · "+p.goal}));root.append(hd);}
+    if(w.block!==lastBlock){lastBlock=w.block;blockNo++;root.append(h("div",{className:"block-title"},[h("span",{className:"n",textContent:"Block "+blockNo}),h("h3",{textContent:DATA.blocks[w.block]})]));wrap=h("div",{className:"weeks"});root.append(wrap);}
     const past=D(w.end)<today;
     const row=h("div",{className:"wk"+(i===cur?" current":"")+(past?" past":"")});
     row.append(h("div",{},[h("div",{className:"dates",textContent:fmtD(D(w.start))+" – "+fmtD(D(w.end))}),i===cur?h("span",{className:"chip now",textContent:"This week"}):""]));
     row.append(h("div",{className:"km",textContent:w.km+" km"}));
     const cell=(cls,lab,txt)=>{const d=h("div",{className:cls});d.append(h("span",{className:"lab",textContent:lab}),document.createTextNode(txt));return d;};
-    row.append(cell("tue","Tuesday · gym "+(w.gym||""),w.tue));row.append(cell("thu","Thursday (PM)",w.thu));row.append(cell("sun","Sunday",w.sun+(w.note?" · "+w.note:"")));
+    row.append(cell("tue","Tuesday · gym "+(w.gym||""),w.tue));row.append(cell("thu",w.phase==="track26"?"Thursday track (PM)":"Thursday key session",w.thu));row.append(cell("sun","Sunday",w.sun+(w.note?" · "+w.note:"")));
     if(w.race){const r=h("div",{className:"racel"});r.append(h("span",{className:"chip race",textContent:w.race}));row.append(r);}
     wrap.append(row);
   });

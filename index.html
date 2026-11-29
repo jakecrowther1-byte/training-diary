@@ -258,7 +258,7 @@ footer p{max-width:80ch}
 <footer>
   <div class="wrap">
     <p id="updated"></p>
-    <p>Hill adjustment uses each race's altitude from the Garmin FIT file (Minetti's cost-of-gradient curve, downhill benefit halved). Heat is estimated from typical conditions for the place, month and start time until Garmin's recorded weather is filled in. Garmin's VO2 max reads a few points above race-based VDOT, so pacing uses race times.</p>
+    <p>Hill adjustment uses each race's altitude from the Garmin FIT file (Minetti's cost-of-gradient curve, downhill benefit halved). Heat is estimated from typical conditions for the place, month and start time, then reduced by your Garmin heat acclimation on the day (assumption: 100% acclimated halves the heat cost). Times marked * are Garmin activity times; the rest are official results (parkrun, organiser or NSW Athletics). Garmin's VO2 max reads a few points above race-based VDOT, so pacing uses race times.</p>
   </div>
 </footer>
 
@@ -418,7 +418,7 @@ function drawRaces(){
     hit.addEventListener("mouseleave",()=>tip.style.opacity=0);hit.addEventListener("blur",()=>tip.style.opacity=0);
   });
 }
-const COLS=[["date","Date"],["event","Race"],["time","Time"],["pace","Pace /km"],["climb","Climb m"],["hill","Hills"],["heat","Heat (est.)"],["adj_time","Flat + cool"],["raw","VDOT raw"],["adj","Adjusted"],["eq1500","1500 equiv."]];
+const COLS=[["date","Date"],["event","Race"],["time","Time"],["pace","Pace /km"],["climb","Climb m"],["hill","Hills"],["heat","Heat (est.)"],["acc","Heat acclim."],["adj_time","Flat + cool"],["raw","VDOT raw"],["adj","Adjusted"],["eq1500","1500 equiv."]];
 function raceTable(){
   const t=$("#racetable");t.innerHTML="";const thead=t.createTHead().insertRow();
   COLS.forEach(([k,l])=>{const th=h("th",{textContent:l,scope:"col",tabIndex:0});if(k===sortKey)th.setAttribute("aria-sort",sortDir<0?"descending":"ascending");const go=()=>{if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=(k==="event"||k==="date")?-1:-1;}raceTable();};th.onclick=go;th.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};thead.append(th);});
@@ -428,7 +428,7 @@ function raceTable(){
   rows.forEach(r=>{const tr=tb.insertRow();
     const c=(txt,cls)=>{const td=tr.insertCell();td.textContent=txt;if(cls)td.className=cls;return td;};
     c(r.date);const ev=c("");ev.innerHTML='<span class="dot" style="background:var('+catVar(r.cat)+');margin-right:6px"></span>'+r.event+(r.pb?' <span class="pb-flag">PB</span>':'');
-    c(r.time,"r");c(r.pace,"r");c(r.climb,"r");c("+"+r.hill+"%","r");c(r.heat+"%","r");c(r.adj_time,"r");c(r.raw,"r");c(r.adj,"r vd");c(r.eq1500,"r");});
+    {const td=c(r.time+(r.off?"":" *"),"r");td.title=r.off?("Official: "+r.src):"Garmin activity time; official result not found yet";}c(r.pace,"r");c(r.climb,"r");c("+"+r.hill+"%","r");c(r.heat+"%","r");c(r.acc==null?"–":r.acc+"%","r");c(r.adj_time,"r");c(r.raw,"r");c(r.adj,"r vd");c(r.eq1500,"r");});
 }
 
 // ---------- plan ----------

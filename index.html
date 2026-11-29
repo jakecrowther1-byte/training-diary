@@ -133,7 +133,7 @@ table.data td.r{text-align:right}
 .wk .lab{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .wk.current{border:2px solid var(--accent)}
 .wk.past{opacity:.6}
-.wk .racel{grid-column:1/-1;margin-top:2px}
+.wk .racel{grid-column:1/-1;margin-top:2px;display:flex;flex-wrap:wrap;gap:6px}
 @media (max-width:860px){.wk{grid-template-columns:1fr 1fr}.wk .thu,.wk .tue,.wk .sun{grid-column:1/-1}}
 /* fitness */
 .fit-grid{grid-template-columns:2fr 1fr}
@@ -346,8 +346,7 @@ function overview(DATA){
 function week(DATA){
   const i=currentWeek(DATA),w=DATA.plan[i],start=D(w.start);
   $("#week-sub").textContent=fmtD(start)+" – "+fmtD(D(w.end))+" · target "+w.km+" km · "+(w.note||"");
-  const raceDay=w.race?w.race.split(" · ")[0]:"";
-  const raceWeek=!!w.race;
+    const raceWeek=!!w.race;
   const days=[
     {what:"Gym: strength A (AM)",sub:(raceWeek?"Starred exercises only. ":"")+"Optional easy 30–40 min + 6 strides"},
     {what:w.tue,sub:"Delta, Gore Hill (AM)",key:1},
@@ -356,9 +355,11 @@ function week(DATA){
     {what:"Rest",sub:""},
     {what:"Easy 45–60 min",sub:"+ strides"},
     {what:w.sun,sub:"Before 7am"}];
-  if(/^Sat/.test(raceDay)) days[5]={what:w.race.split(" · ").slice(1).join(" · "),sub:"Race day",race:1};
-  if(/26–28 Feb/.test(raceDay)) {days[4]={what:"Masters Champs (26–28 Feb)",sub:"Check the timetable",race:1};}
-  if(/^Sun/.test(raceDay)) days[6]={what:w.race.split(" · ").slice(1).join(" · "),sub:"Race day",race:1};
+  const DI={Mon:0,Tue:1,Wed:2,Thu:3,Fri:4,Sat:5,Sun:6};
+  (w.race?w.race.split(" | "):[]).forEach(r=>{const parts=r.split(" · "),k=DI[parts[0].slice(0,3)];
+    if(/26–28 Feb/.test(parts[0])) days[4]={what:"Masters Champs (26–28 Feb)",sub:"Check the timetable",race:1};
+    else if(k!==undefined) days[k]={what:parts.slice(1).join(" · "),sub:(/tentative|optional/i.test(r)?"Race day (tentative)":"Race day"),race:1};});
+  if(w.days) Object.entries(w.days).forEach(([k,v])=>{days[+k]=Object.assign({},days[+k],v);});
   const done={};(DATA.this_week_done||[]).forEach(x=>{(done[x.date]=done[x.date]||[]).push(x);});
   const g=$("#weekgrid");
   days.forEach((d,k)=>{
@@ -442,7 +443,7 @@ function plan(DATA){
     row.append(h("div",{className:"km",textContent:w.km+" km"}));
     const cell=(cls,lab,txt)=>{const d=h("div",{className:cls});d.append(h("span",{className:"lab",textContent:lab}),document.createTextNode(txt));return d;};
     row.append(cell("tue","Tuesday · gym "+(w.gym||""),w.tue));row.append(cell("thu",w.phase==="track26"?"Thursday track (PM)":"Thursday key session",w.thu));row.append(cell("sun","Sunday",w.sun+(w.note?" · "+w.note:"")));
-    if(w.race){const r=h("div",{className:"racel"});r.append(h("span",{className:"chip race",textContent:w.race}));row.append(r);}
+    if(w.race){const r=h("div",{className:"racel"});w.race.split(" | ").forEach(x=>r.append(h("span",{className:"chip race",textContent:x})));row.append(r);}
     wrap.append(row);
   });
 }

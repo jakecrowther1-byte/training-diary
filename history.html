@@ -350,7 +350,7 @@ function overview(DATA){
   $("#where").textContent=ph.goal+". Week "+(pi+1)+" of "+pw.length+" · "+DATA.blocks[w.block]+".";
   const gl=$("#glance");[["Target volume",w.km+" km"],["Key session (Thu PM)",w.thu],["Long run",w.sun]].concat(w.race?[["Racing",w.race.split(" | ").join(" · then ")]]:[]).forEach(([k,v])=>gl.append(h("dt",{textContent:k}),h("dd",{textContent:v})));
   const up=$("#cd-kv").parentNode;const later=UP.filter(r=>D(r.date)>D(next.date));
-  if(later.length){const p=h("p",{});p.style.cssText="margin:12px 0 0;font-size:14px;color:var(--muted)";p.textContent="Then: "+later.map(r=>r.name+" ("+fmtD(D(r.date),{day:"numeric",month:"short"})+")").join(" · ");up.append(p);}
+  if(later.length){const p=h("p",{});p.style.cssText="margin:12px 0 0;font-size:14px;color:var(--muted)";p.innerHTML="Then "+later[0].name+" ("+fmtD(D(later[0].date))+') and '+(later.length-1)+' more. <a href="#calendar">Race calendar</a>';up.append(p);}
 }
 
 // ---------- this week ----------

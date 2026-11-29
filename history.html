@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History · Training Diary · Jake Arkwright</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a coach's clipboard. Summary strip first, then this week, races, plan, fitness, pace tools, down one column with a sticky lane-line menu. */
+:root{
+  --bg:#f1f3f6; --surface:#ffffff; --ink:#111821; --muted:#5b6574; --line:#dde2e8;
+  --accent:#1d5bd8; --bib:#e9a10f; --good:#1f9a64; --warn:#d0661f;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+  --c-track:#1d5bd8; --c-parkrun:#8a97a8; --c-10k:#129b8a; --c-half:#7b5cd6; --c-c2s:#e2742a; --c-jpm:#c94f8a;
+  --s-summer:#e9a10f; --s-autumn:#d0661f; --s-winter:#1d5bd8; --s-spring:#1f9a64;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1218; --surface:#151c25; --ink:#e7ebf0; --muted:#97a2b0; --line:#27313d;
+    --accent:#6f9bff; --bib:#f5b83a; --good:#4cc490; --warn:#f08a4b;
+    --c-track:#6f9bff; --c-parkrun:#7f8b9b; --c-10k:#33c2ae; --c-half:#a48cf0; --c-c2s:#f2924e; --c-jpm:#e07aac;
+    --s-summer:#f5b83a; --s-autumn:#f08a4b; --s-winter:#6f9bff; --s-spring:#4cc490;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1218; --surface:#151c25; --ink:#e7ebf0; --muted:#97a2b0; --line:#27313d;
+  --accent:#6f9bff; --bib:#f5b83a; --good:#4cc490; --warn:#f08a4b;
+  --c-track:#6f9bff; --c-parkrun:#7f8b9b; --c-10k:#33c2ae; --c-half:#a48cf0; --c-c2s:#f2924e; --c-jpm:#e07aac;
+  --s-summer:#f5b83a; --s-autumn:#f08a4b; --s-winter:#6f9bff; --s-spring:#4cc490;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05}
+h2{font-size:28px;line-height:1.1}
+h3{font-size:19px;font-weight:600}
+.num,table,.tile .big{font-variant-numeric:tabular-nums}
+header.top{padding:28px 0 18px}
+.eyebrow{font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);max-width:68ch;margin:8px 0 0}
+nav.lanes{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.lanes .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav.lanes a{font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:6px 12px;border-radius:6px;white-space:nowrap}
+nav.lanes a:hover,nav.lanes a:focus-visible{color:var(--ink);background:var(--surface)}
+nav.lanes a.on{color:var(--accent);background:var(--surface)}
+section{padding:28px 0 8px;scroll-margin-top:56px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-head p{margin:0;color:var(--muted);max-width:70ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.grid{display:grid;gap:14px}
+.strip{grid-template-columns:1.3fr 1fr 1fr}
+@media (max-width:860px){.strip{grid-template-columns:1fr}}
+.race-card{border-left:6px solid var(--bib)}
+.big{font-family:var(--display);font-weight:700;font-size:56px;line-height:1}
+.big small{font-size:22px;color:var(--muted);font-weight:600;margin-left:6px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:600}
+.pbtable{width:100%;border-collapse:collapse;font-size:15px}
+.pbtable td{padding:5px 0;border-bottom:1px solid var(--line)}
+.pbtable td:nth-child(2){font-family:var(--display);font-weight:700;font-size:20px;text-align:right;padding-right:12px}
+.pbtable td:last-child{color:var(--muted);text-align:right;font-size:13px}
+.pbtable tr:last-child td{border-bottom:0}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--surface)}
+.chip.race{border-color:var(--bib);color:var(--ink);background:color-mix(in srgb,var(--bib) 18%,var(--surface))}
+.chip.now{border-color:var(--accent);color:var(--accent)}
+/* week */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+@media (max-width:860px){.week{grid-template-columns:1fr}}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:128px;display:flex;flex-direction:column;gap:6px}
+.day .d{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.day.key{border-top:4px solid var(--accent)}
+.day.racing{border-top:4px solid var(--bib)}
+.day.today{outline:2px solid var(--accent);outline-offset:1px}
+.day .what{font-weight:600}
+.day .sub{font-size:14px;color:var(--muted)}
+.done{font-size:13px;color:var(--good);font-weight:600}
+.heatnote{font-size:12.5px;color:var(--warn);font-weight:600;border-top:1px dashed var(--line);padding-top:6px;margin-top:auto}
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+button.f{font:600 14px var(--body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button.f[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.f:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-left:auto}
+.seg button{font:600 14px var(--body);padding:5px 12px;border:0;background:var(--surface);color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.chartbox{position:relative;width:100%}
+.chartbox svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:8px;font-size:13px;line-height:1.35;max-width:260px;opacity:0;transition:opacity .12s}
+.tip b{font-weight:700}
+@media (prefers-reduced-motion:reduce){.tip{transition:none}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:8px}
+.tablewrap{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table.data{border-collapse:collapse;width:100%;font-size:14px;min-width:860px}
+table.data th{font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:2px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+table.data th[aria-sort="descending"]::after{content:" ↓"} table.data th[aria-sort="ascending"]::after{content:" ↑"}
+table.data td{padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.data tr:last-child td{border-bottom:0}
+table.data td.r{text-align:right}
+.vd{font-weight:700}
+.pb-flag{color:var(--bib);font-weight:700}
+/* phases + diary */
+.phasebar{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.phase{flex:1 1 180px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--surface);font-size:14px}
+.phase b{font-family:var(--display);font-size:17px;letter-spacing:.02em;display:block}
+.phase span{color:var(--muted)}
+.phase.now{border:2px solid var(--accent)}
+.phase.done{opacity:.6}
+.phase-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:26px 0 4px;padding-top:12px;border-top:2px solid var(--line)}
+.phase-head h3{font-size:24px}
+.phase-head p{margin:0;color:var(--muted)}
+.logentry{display:grid;grid-template-columns:150px 1fr;gap:14px}
+@media (max-width:640px){.logentry{grid-template-columns:1fr}}
+.logentry .wkd{font-family:var(--display);font-weight:700;font-size:20px}
+.logentry .wkd small{display:block;font-size:15px;color:var(--muted);font-weight:600}
+.logentry ul{margin:0;padding-left:18px}
+/* plan */
+.block-title{display:flex;align-items:center;gap:10px;margin:18px 0 8px}
+.block-title .n{font-family:var(--display);font-weight:700;font-size:15px;color:#fff;background:var(--accent);border-radius:6px;padding:1px 8px}
+.weeks{display:grid;gap:8px}
+.wk{display:grid;grid-template-columns:120px 56px 1fr 1.6fr 0.8fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.wk .dates{font-family:var(--display);font-weight:600;font-size:17px}
+.wk .km{color:var(--muted);font-weight:600}
+.wk .lab{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wk.current{border:2px solid var(--accent)}
+.wk.past{opacity:.6}
+.wk .racel{grid-column:1/-1;margin-top:2px;display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:860px){.wk{grid-template-columns:1fr 1fr}.wk .thu,.wk .tue,.wk .sun{grid-column:1/-1}}
+/* fitness */
+.fit-grid{grid-template-columns:2fr 1fr}
+@media (max-width:860px){.fit-grid{grid-template-columns:1fr}}
+table.season{border-collapse:collapse;width:100%;font-size:14px}
+table.season th,table.season td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+table.season th:first-child,table.season td:first-child{text-align:left}
+table.season th{font-family:var(--display);font-weight:600;color:var(--muted);letter-spacing:.04em}
+.best{font-weight:700;color:var(--accent)}
+/* tools */
+.tools{grid-template-columns:1fr 1fr}
+@media (max-width:860px){.tools{grid-template-columns:1fr}}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:4px}
+input[type=text],select{font:600 18px var(--body);padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+table.splits{border-collapse:collapse;width:100%;margin-top:12px;font-size:15px}
+table.splits td{padding:6px 0;border-bottom:1px solid var(--line)}
+table.splits td:last-child{text-align:right;font-weight:700;font-family:var(--display);font-size:19px}
+.err{color:var(--warn);font-size:14px;min-height:1.2em;margin-top:4px}
+footer{color:var(--muted);font-size:14px;padding:30px 0 50px}
+footer p{max-width:80ch}
+.pages{display:flex;gap:6px;margin-top:16px}
+.pages a{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.pages a:hover{color:var(--ink)}
+.pages a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.top5-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.top5-head h3{margin:0}
+table.top5{width:100%;border-collapse:collapse;font-size:15px}
+table.top5 td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:baseline}
+table.top5 tr:last-child td{border-bottom:0}
+table.top5 td.rk{font-family:var(--display);font-weight:700;font-size:22px;color:var(--muted);width:2em}
+table.top5 td.tm{font-family:var(--display);font-weight:700;font-size:20px;text-align:right;white-space:nowrap}
+table.top5 td.vd{text-align:right;white-space:nowrap}
+table.top5 td.vd b{font-family:var(--display);font-size:20px}
+table.top5 .sub{display:block;color:var(--muted);font-size:13px}
+.hist-strip{grid-template-columns:1.6fr 1fr}
+@media (max-width:860px){.hist-strip{grid-template-columns:1fr}}
+table.cal{min-width:640px}
+table.cal tr.past td{color:var(--muted)}
+.glance dt{color:var(--muted);font-size:13px;margin-top:8px}
+.glance dd{margin:0;font-weight:600}
+</style>
+</head>
+<body data-page="hist">
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Jake Arkwright</div>
+    <h1>Training Diary</h1>
+    
+    <p class="lede" id="lede">Every race since 2022 on one scale, adjusted for hills and heat, with fitness history and pace calculators.</p>
+    <nav class="pages" aria-label="Pages"><a href="index.html" >Schedule</a><a href="history.html" aria-current="page">History</a></nav>
+    
+  </div>
+</header>
+<nav class="lanes" aria-label="Sections">
+  <div class="wrap">
+    <a href="#best">Top 5</a><a href="#races">Races</a><a href="#fitness">Fitness</a><a href="#tools">Pace tools</a>
+  </div>
+</nav>
+<main class="wrap">
+
+
+
+
+<section id="best" aria-labelledby="h-best">
+  <h2 id="h-best" style="position:absolute;left:-9999px">Top 5 and personal bests</h2>
+  <div class="grid hist-strip">
+    <div class="card">
+      <div class="top5-head"><h3>Top 5 race results of all time</h3><div class="seg" role="group" aria-label="Rank by" id="top5-mode"></div></div>
+      <p style="margin:0 0 6px;color:var(--muted);font-size:14px" id="top5-note"></p>
+      <table class="top5" id="top5"></table>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Personal bests</div>
+      <table class="pbtable" id="pb"></table>
+    </div>
+  </div>
+</section>
+
+<section id="races" aria-labelledby="h-races">
+  <div class="sec-head"><h2 id="h-races">Races, adjusted for hills and heat</h2>
+    <p>Every race on one scale (VDOT), using total activity time over the official distance. Filled dots are adjusted to a flat course in cool weather; hollow dots are the raw result.</p></div>
+  <div class="card">
+    <div class="controls" id="race-filters" role="group" aria-label="Filter races"></div>
+    <div class="chartbox" id="racechart"><div class="tip" id="racetip" role="tooltip"></div></div>
+    <div class="legend" id="race-legend"></div>
+  </div>
+  <div class="tablewrap"><table class="data" id="racetable"></table></div>
+</section>
+
+
+
+
+
+<section id="fitness" aria-labelledby="h-fitness">
+  <div class="sec-head"><h2 id="h-fitness">Fitness and volume since 2022</h2>
+    <p>Monthly running km, coloured by season, with Garmin's VO2 max on top. Compare a season with the same season in other years.</p></div>
+  <div class="grid fit-grid">
+    <div class="card"><div class="chartbox" id="fitchart"><div class="tip" id="fittip" role="tooltip"></div></div><div class="legend" id="fit-legend"></div></div>
+    <div class="card"><h3>Km by season</h3><p style="margin:4px 0 8px;color:var(--muted);font-size:14px">Training years run Dec–Nov, so each summer stays in one year. Best in each row highlighted.</p><table class="season" id="seasontable"></table></div>
+  </div>
+</section>
+
+<section id="tools" aria-labelledby="h-tools">
+  <div class="sec-head"><h2 id="h-tools">Pace tools</h2><p>Splits for a goal time, and what any race says about every other distance.</p></div>
+  <div class="grid tools">
+    <div class="card">
+      <h3>Rep splits for a goal</h3>
+      <div class="row2" style="margin-top:10px">
+        <div><label for="g-dist">Event</label><select id="g-dist"><option value="800">800 m</option><option value="1500" selected>1500 m</option><option value="1609.34">Mile</option><option value="3000">3000 m</option><option value="5000">5000 m</option></select></div>
+        <div><label for="g-time">Goal time</label><input type="text" id="g-time" value="4:38" inputmode="decimal" autocomplete="off"></div>
+      </div>
+      <div class="err" id="g-err"></div>
+      <table class="splits" id="g-out"></table>
+    </div>
+    <div class="card">
+      <h3>Race equivalents and training paces</h3>
+      <div class="row2" style="margin-top:10px">
+        <div><label for="e-dist">Race</label><select id="e-dist"><option value="800">800 m</option><option value="1500">1500 m</option><option value="1609.34">Mile</option><option value="3000">3000 m</option><option value="5000">5K</option><option value="5600">5.6 km</option><option value="10000">10K</option><option value="14000">14 km</option><option value="21097.5" selected>Half</option></select></div>
+        <div><label for="e-time">Time</label><input type="text" id="e-time" value="1:19:41" inputmode="decimal" autocomplete="off"></div>
+      </div>
+      <div class="err" id="e-err"></div>
+      <table class="splits" id="e-out"></table>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <p id="updated"></p>
+    <p>Hill adjustment uses each race's altitude from the Garmin FIT file (Minetti's cost-of-gradient curve, downhill benefit halved). Heat is estimated from typical conditions for the place, month and start time, then reduced by your Garmin heat acclimation on the day (assumption: 100% acclimated halves the heat cost). Times marked * are Garmin activity times; the rest are official results (parkrun, organiser or NSW Athletics). Garmin's VO2 max reads a few points above race-based VDOT, so pacing uses race times.</p>
+    
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const PAGE=document.body.dataset.page;
+const NS="http://www.w3.org/2000/svg";
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const CATS=[["Track","--c-track"],["parkrun","--c-parkrun"],["10K","--c-10k"],["Half","--c-half"],["City2Surf","--c-c2s"],["JPMorgan 5.6 km","--c-jpm"]];
+const catVar=c=>(CATS.find(x=>x[0]===c)||CATS[1])[1];
+const SEASON=m=>[12,1,2].includes(m)?"Summer":[3,4,5].includes(m)?"Autumn":[6,7,8].includes(m)?"Winter":"Spring";
+const SVAR={Summer:"--s-summer",Autumn:"--s-autumn",Winter:"--s-winter",Spring:"--s-spring"};
+
+// ---------- time + VDOT ----------
+function parseTime(s){
+  s=String(s).trim(); if(!/^\d+(:\d{1,2}){0,2}(\.\d+)?$/.test(s)) return NaN;
+  return s.split(":").reverse().reduce((a,v,i)=>a+parseFloat(v)*Math.pow(60,i),0);
+}
+function fmt(t,dec){
+  if(!isFinite(t)) return "–";
+  if(dec){const m=Math.floor(t/60),s=t-60*m;return m?m+":"+s.toFixed(1).padStart(4,"0"):s.toFixed(1);}
+  t=Math.round(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;
+  return h?h+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"):m+":"+String(s).padStart(2,"0");
+}
+function vdot(d,t){const v=d/(t/60),tm=t/60;return(-4.6+0.182258*v+0.000104*v*v)/(0.8+0.1894393*Math.exp(-0.012778*tm)+0.2989558*Math.exp(-0.1932605*tm));}
+function tfor(d,V){let lo=d/10,hi=d;for(let i=0;i<80;i++){const m=(lo+hi)/2;if(vdot(d,m)>V)lo=m;else hi=m;}return(lo+hi)/2;}
+function paceAtFrac(V,f){ // speed (m/min) at fraction f of VO2max for given VDOT
+  const target=V*f;const a=0.000104,b=0.182258,c=-4.6-target;return(-b+Math.sqrt(b*b-4*a*c))/(2*a);}
+const perKm=v=>fmt(1000/v*60);
+
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+function h(tag,props,kids){const e=document.createElement(tag);if(props)Object.assign(e,props);(kids||[]).forEach(k=>e.append(k));return e;}
+const today=(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());})();
+const D=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d);};
+const fmtD=(d,opt)=>d.toLocaleDateString("en-AU",opt||{day:"numeric",month:"short"});
+
+function boot(DATA){
+  $("#updated").textContent="Data updated "+fmtD(D(DATA.updated),{day:"numeric",month:"long",year:"numeric"})+". Refreshed each Sunday evening by the weekly check-in.";
+  DATA.plan.sort((a,b)=>a.start<b.start?-1:1);
+  if($("#l-plan")){$("#l-plan").href=DATA.links.plan;$("#l-diary").href=DATA.links.diary;}
+  if(PAGE==="sched"){phases(DATA); overview(DATA); week(DATA); calendar(DATA); plan(DATA); diary(DATA);}
+  else{pbs(DATA); races(DATA); top5(); fitness(DATA); tools(); window.addEventListener("resize",()=>{drawRaces();drawFit();});}
+  const links=[...document.querySelectorAll("nav.lanes a")];
+  const secs=links.map(a=>document.getElementById(a.hash.slice(1)));
+  const onScroll=()=>{let cur=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s;});links.forEach(a=>a.classList.toggle("on",a.hash==="#"+cur.id));};
+  document.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+}
+
+// ---------- overview ----------
+function currentWeek(DATA){
+  let idx=DATA.plan.findIndex(w=>today>=D(w.start)&&today<=D(w.end));
+  if(idx<0) idx= today<D(DATA.plan[0].start)?0:DATA.plan.length-1;
+  return idx;
+}
+function currentPhase(DATA){return DATA.phases.find(p=>today>=D(p.start)&&today<=D(p.end))||(today<D(DATA.phases[0].start)?DATA.phases[0]:DATA.phases[DATA.phases.length-1]);}
+function phases(DATA){
+  const cur=currentPhase(DATA),bar=$("#phasebar");
+  DATA.phases.forEach(p=>{const st=D(p.end)<today?" done":(p===cur?" now":"");const el2=h("div",{className:"phase"+st});
+    el2.append(h("b",{textContent:p.name}),h("span",{textContent:fmtD(D(p.start),{month:"short",year:"numeric"})+" – "+fmtD(D(p.end),{month:"short",year:"numeric"})+(p===cur?" · now":"")}));bar.append(el2);});
+}
+function diary(DATA){
+  const root=$("#loglist");const L=(DATA.log||[]).slice().sort((a,b)=>a.week<b.week?1:-1);
+  if(!L.length){root.append(h("p",{className:"card",textContent:"The first entry arrives with the next Sunday check-in."}));return;}
+  L.forEach(e=>{const c=h("div",{className:"card logentry"});const st=D(e.week),en=new Date(st);en.setDate(st.getDate()+6);
+    const left=h("div",{className:"wkd"});left.append(document.createTextNode(fmtD(st)+" – "+fmtD(en)));left.append(h("small",{textContent:(e.km!=null?e.km+" km":"")+(e.note?" · "+e.note:"")}));
+    const ul=h("ul");(e.items||[]).forEach(t=>ul.append(h("li",{textContent:t})));c.append(left,ul);root.append(c);});
+}
+function overview(DATA){
+  const UP=(DATA.upcoming||[]).slice().sort((a,b)=>a.date<b.date?-1:1);
+  const next=UP.find(r=>D(r.date)>=today)||UP[UP.length-1];
+  const days=Math.round((D(next.date)-today)/864e5);
+  $("#cd-days").innerHTML=days+"<small>"+(days===1?"day":"days")+" to go</small>";
+  $("#cd-name").textContent=next.name;
+  const kv=$("#cd-kv");[["When",fmtD(D(next.date),{weekday:"short",day:"numeric",month:"short",year:"numeric"})],["Where",next.where],["Target",next.target],["Status",next.status||""]].forEach(([k,v])=>{kv.append(h("dt",{textContent:k}),h("dd",{textContent:v}));});
+  const ph=currentPhase(DATA);$("#phase-name").textContent=ph.name;
+  const tg=$("#targets");(ph.targets.length?ph.targets:DATA.targets).forEach(([k,v])=>{const tr=tg.insertRow();tr.insertCell().textContent=k;tr.insertCell().textContent=v;tr.insertCell().textContent="";});
+  const i=currentWeek(DATA),w=DATA.plan[i];
+  const pw=DATA.plan.filter(x=>x.phase===w.phase),pi=pw.indexOf(w);
+  $("#where").textContent=ph.goal+". Week "+(pi+1)+" of "+pw.length+" · "+DATA.blocks[w.block]+".";
+  const gl=$("#glance");[["Target volume",w.km+" km"],["Key session (Thu PM)",w.thu],["Long run",w.sun]].concat(w.race?[["Racing",w.race.split(" | ").join(" · then ")]]:[]).forEach(([k,v])=>gl.append(h("dt",{textContent:k}),h("dd",{textContent:v})));
+  const up=$("#cd-kv").parentNode;const later=UP.filter(r=>D(r.date)>D(next.date));
+  if(later.length){const p=h("p",{});p.style.cssText="margin:12px 0 0;font-size:14px;color:var(--muted)";p.textContent="Then: "+later.map(r=>r.name+" ("+fmtD(D(r.date),{day:"numeric",month:"short"})+")").join(" · ");up.append(p);}
+}
+
+// ---------- this week ----------
+function week(DATA){
+  const i=currentWeek(DATA),w=DATA.plan[i],start=D(w.start);
+  $("#week-sub").textContent=fmtD(start)+" – "+fmtD(D(w.end))+" · target "+w.km+" km · "+(w.note||"");
+    const raceWeek=!!w.race;
+  const days=[
+    {what:"Gym: strength A (AM)",sub:(raceWeek?"Starred exercises only. ":"")+"Optional easy 30–40 min + 6 strides"},
+    {what:w.tue,sub:"Delta, Gore Hill (AM)",key:1},
+    {what:"Easy 50–60 min",sub:"Conversational"},
+    {what:w.thu,sub:w.thuSub||(raceWeek?"Track (PM) · no gym today":"Gym B (AM) · track (PM), stand/walk recoveries"),key:1,heat:w.phase==="track26"},
+    {what:"Rest",sub:""},
+    {what:"Easy 45–60 min",sub:"+ strides"},
+    {what:w.sun,sub:"Before 7am"}];
+  const DI={Mon:0,Tue:1,Wed:2,Thu:3,Fri:4,Sat:5,Sun:6};
+  (w.race?w.race.split(" | "):[]).forEach(r=>{const parts=r.split(" · "),k=DI[parts[0].slice(0,3)];
+    if(/26–28 Feb/.test(parts[0])) days[4]={what:"Masters Champs (26–28 Feb)",sub:"Check the timetable",race:1};
+    else if(k!==undefined) days[k]={what:parts.slice(1).join(" · "),sub:(/tentative|optional/i.test(r)?"Race day (tentative)":"Race day"),race:1};});
+  if(w.days) Object.entries(w.days).forEach(([k,v])=>{days[+k]=Object.assign({},days[+k],v);});
+  const done={};(DATA.this_week_done||[]).forEach(x=>{(done[x.date]=done[x.date]||[]).push(x);});
+  const g=$("#weekgrid");
+  days.forEach((d,k)=>{
+    const dt=new Date(start);dt.setDate(start.getDate()+k);
+    const iso=dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");
+    const box=h("div",{className:"day"+(d.key?" key":"")+(d.race?" racing":"")+(+dt===+today?" today":"")});
+    box.append(h("div",{className:"d"},[h("span",{textContent:dt.toLocaleDateString("en-AU",{weekday:"short"})}),h("span",{textContent:dt.getDate()})]));
+    box.append(h("div",{className:"what",textContent:d.what}));
+    if(d.sub) box.append(h("div",{className:"sub",textContent:d.sub}));
+    if(d.heat) box.append(h("div",{className:"heatnote",textContent:"28°C+: add 30 s to each recovery, or wait until HR is under ~125"}));
+    (done[iso]||[]).forEach(x=>box.append(h("div",{className:"done",textContent:"Done: "+x.what})));
+    g.append(box);
+  });
+}
+
+// ---------- races ----------
+let R=[],rFilter=new Set(CATS.map(c=>c[0])),rMode="both",sortKey="date",sortDir=-1;
+function races(DATA){
+  R=DATA.races.map(r=>Object.assign({},r,{d:D(r.date),t:parseTime(r.time)}));
+  // PB flags on official distance
+  const best={};R.forEach(r=>{if(!best[r.dist_km]||r.t<best[r.dist_km].t)best[r.dist_km]=r;});Object.values(best).forEach(r=>r.pb=true);
+  const f=$("#race-filters");
+  CATS.forEach(([c,v])=>{const n=R.filter(r=>r.cat===c).length;const b=h("button",{className:"f",type:"button"});b.setAttribute("aria-pressed","true");b.innerHTML='<span class="dot" style="background:var('+v+')"></span>'+c+' <span style="opacity:.6">'+n+'</span>';b.onclick=()=>{rFilter.has(c)?rFilter.delete(c):rFilter.add(c);b.setAttribute("aria-pressed",rFilter.has(c));drawRaces();raceTable();};f.append(b);});
+  const seg=h("div",{className:"seg",role:"group"});seg.setAttribute("aria-label","Show");
+  [["both","Raw + adjusted"],["adj","Adjusted"],["raw","Raw"]].forEach(([k,l])=>{const b=h("button",{type:"button",textContent:l});b.setAttribute("aria-pressed",k===rMode);b.onclick=()=>{rMode=k;[...seg.children].forEach(x=>x.setAttribute("aria-pressed",x===b));drawRaces();};seg.append(b);});
+  f.append(seg);
+  $("#race-legend").innerHTML='<span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--muted)"/></svg> adjusted (flat course, cool weather)</span><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="none" stroke="var(--muted)" stroke-width="1.5"/></svg> raw result</span><span>Ring = PB at that distance</span>';
+  drawRaces(); raceTable();
+}
+function drawRaces(){
+  const box=$("#racechart");[...box.querySelectorAll("svg")].forEach(s=>s.remove());
+  const W=Math.max(320,box.clientWidth),H=W<600?300:380,m={l:42,r:14,t:14,b:30};
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Race VDOT over time, raw and adjusted for hills and heat"});box.prepend(svg);
+  const data=R.filter(r=>rFilter.has(r.cat));
+  const x0=new Date(2022,8,1),x1=new Date(2027,2,31);
+  const all=R.flatMap(r=>[r.raw,r.adj]);const y0=Math.floor(Math.min(...all)/2)*2,y1=Math.ceil(Math.max(...all)/2)*2;
+  const X=d=>m.l+(d-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>m.t+(1-(v-y0)/(y1-y0))*(H-m.t-m.b);
+  const ink=css("--muted"),line=css("--line");
+  for(let v=y0;v<=y1;v+=2){el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:line,"stroke-width":1},svg);el("text",{x:m.l-8,y:Y(v)+4,"text-anchor":"end","font-size":12,fill:ink},svg,v);}
+  for(let y=2023;y<=2027;y++){const xx=X(new Date(y,0,1));el("line",{x1:xx,x2:xx,y1:m.t,y2:H-m.b,stroke:line,"stroke-dasharray":"3 4"},svg);el("text",{x:xx+4,y:H-10,"font-size":12,fill:ink},svg,y);}
+  el("text",{x:m.l,y:m.t-2,"font-size":11,fill:ink},svg,"VDOT");
+  // season target band for 1500 4:33-4:38 equivalence
+  const tLo=vdot(1500,278),tHi=vdot(1500,273);
+  el("rect",{x:X(new Date(2026,11,1)),y:Y(tHi),width:X(x1)-X(new Date(2026,11,1)),height:Y(tLo)-Y(tHi),fill:css("--bib"),opacity:.18},svg);
+  el("text",{x:X(x1)-4,y:Y(tHi)-5,"text-anchor":"end","font-size":11,fill:ink},svg,"1500 target 4:33–4:38");
+  const tip=$("#racetip");
+  data.sort((a,b)=>a.d-b.d).forEach(r=>{
+    const cx=X(r.d),col=css(catVar(r.cat));
+    if(rMode==="both") el("line",{x1:cx,x2:cx,y1:Y(r.raw),y2:Y(r.adj),stroke:col,"stroke-width":1.5,opacity:.55},svg);
+    if(rMode!=="adj") el("circle",{cx,cy:Y(r.raw),r:3.6,fill:"none",stroke:col,"stroke-width":1.5},svg);
+    if(rMode!=="raw"){el("circle",{cx,cy:Y(r.adj),r:r.cat==="parkrun"?4:5.5,fill:col},svg);if(r.pb)el("circle",{cx,cy:Y(r.adj),r:9,fill:"none",stroke:col,"stroke-width":1.5},svg);}
+    const hit=el("circle",{cx,cy:Y(rMode==="raw"?r.raw:r.adj),r:12,fill:"transparent",tabindex:0,"aria-label":r.event+" "+r.date+" "+r.time},svg);
+    const show=()=>{tip.innerHTML=`<b>${r.event}</b><br>${fmtD(r.d,{day:"numeric",month:"short",year:"numeric"})} · ${r.time} (${r.pace}/km)${r.pb?" · PB":""}<br>Hills +${r.hill}% · heat ${r.heat}% (est.)<br>Flat and cool: ${r.adj_time}<br>VDOT ${r.raw} → <b>${r.adj}</b> · 1500 ≈ ${r.eq1500}`;
+      const bx=box.getBoundingClientRect(),sx=bx.width/W;let L=cx*sx+12;if(L>bx.width-270)L=cx*sx-272;tip.style.left=Math.max(0,L)+"px";tip.style.top=Math.max(0,Y(r.adj)*sx-20)+"px";tip.style.opacity=1;};
+    hit.addEventListener("mouseenter",show);hit.addEventListener("focus",show);hit.addEventListener("touchstart",show,{passive:true});
+    hit.addEventListener("mouseleave",()=>tip.style.opacity=0);hit.addEventListener("blur",()=>tip.style.opacity=0);
+  });
+}
+const COLS=[["date","Date"],["event","Race"],["time","Time"],["pace","Pace /km"],["climb","Climb m"],["hill","Hills"],["heat","Heat (est.)"],["acc","Heat acclim."],["adj_time","Flat + cool"],["raw","VDOT raw"],["adj","Adjusted"],["eq1500","1500 equiv."]];
+function raceTable(){
+  const t=$("#racetable");t.innerHTML="";const thead=t.createTHead().insertRow();
+  COLS.forEach(([k,l])=>{const th=h("th",{textContent:l,scope:"col",tabIndex:0});if(k===sortKey)th.setAttribute("aria-sort",sortDir<0?"descending":"ascending");const go=()=>{if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=(k==="event"||k==="date")?-1:-1;}raceTable();};th.onclick=go;th.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};thead.append(th);});
+  const val=(r,k)=>k==="date"?+r.d:k==="time"?r.t:k==="adj_time"?parseTime(r.adj_time):k==="eq1500"?-parseTime(r.eq1500):k==="pace"?-parseTime(r.pace):r[k];
+  const rows=R.filter(r=>rFilter.has(r.cat)).sort((a,b)=>{const A=val(a,sortKey),B=val(b,sortKey);return (A>B?1:A<B?-1:0)*sortDir;});
+  const tb=t.createTBody();
+  rows.forEach(r=>{const tr=tb.insertRow();
+    const c=(txt,cls)=>{const td=tr.insertCell();td.textContent=txt;if(cls)td.className=cls;return td;};
+    c(r.date);const ev=c("");ev.innerHTML='<span class="dot" style="background:var('+catVar(r.cat)+');margin-right:6px"></span>'+r.event+(r.pb?' <span class="pb-flag">PB</span>':'');
+    {const td=c(r.time+(r.off?"":" *"),"r");td.title=r.off?("Official: "+r.src):"Garmin activity time; official result not found yet";}c(r.pace,"r");c(r.climb,"r");c("+"+r.hill+"%","r");c(r.heat+"%","r");c(r.acc==null?"–":r.acc+"%","r");c(r.adj_time,"r");c(r.raw,"r");c(r.adj,"r vd");c(r.eq1500,"r");});
+}
+
+// ---------- plan ----------
+function plan(DATA){
+  const cur=currentWeek(DATA),root=$("#planlist");let lastBlock=0,lastPhase="",wrap,blockNo=0;
+  DATA.plan.forEach((w,i)=>{
+    if(w.phase!==lastPhase){lastPhase=w.phase;blockNo=0;lastBlock=0;const p=DATA.phases.find(x=>x.id===w.phase);const hd=h("div",{className:"phase-head"});hd.append(h("h3",{textContent:p.name}),h("p",{textContent:fmtD(D(p.start),{day:"numeric",month:"short",year:"numeric"})+" – "+fmtD(D(p.end),{day:"numeric",month:"short",year:"numeric"})+" · "+p.goal}));root.append(hd);}
+    if(w.block!==lastBlock){lastBlock=w.block;blockNo++;root.append(h("div",{className:"block-title"},[h("span",{className:"n",textContent:"Block "+blockNo}),h("h3",{textContent:DATA.blocks[w.block]})]));wrap=h("div",{className:"weeks"});root.append(wrap);}
+    const past=D(w.end)<today;
+    const row=h("div",{className:"wk"+(i===cur?" current":"")+(past?" past":"")});
+    row.append(h("div",{},[h("div",{className:"dates",textContent:fmtD(D(w.start))+" – "+fmtD(D(w.end))}),i===cur?h("span",{className:"chip now",textContent:"This week"}):""]));
+    row.append(h("div",{className:"km",textContent:w.km+" km"}));
+    const cell=(cls,lab,txt)=>{const d=h("div",{className:cls});d.append(h("span",{className:"lab",textContent:lab}),document.createTextNode(txt));return d;};
+    row.append(cell("tue","Tuesday · gym "+(w.gym||""),w.tue));row.append(cell("thu",w.phase==="track26"?"Thursday track (PM)":"Thursday key session",w.thu));row.append(cell("sun","Sunday",w.sun+(w.note?" · "+w.note:"")));
+    if(w.race){const r=h("div",{className:"racel"});w.race.split(" | ").forEach(x=>r.append(h("span",{className:"chip race",textContent:x})));row.append(r);}
+    wrap.append(row);
+  });
+}
+
+// ---------- fitness ----------
+let M=[];
+function fitness(DATA){
+  M=DATA.monthly.map(x=>Object.assign({},x,{d:D(x.month+"-01"),mn:+x.month.slice(5,7)}));
+  $("#fit-legend").innerHTML=Object.entries(SVAR).map(([s,v])=>`<span><span class="dot" style="background:var(${v})"></span> ${s}</span>`).join("")+'<span><svg width="22" height="10" aria-hidden="true"><line x1="0" y1="5" x2="22" y2="5" stroke="var(--ink)" stroke-width="2"/></svg> VO2 max (right axis)</span>';
+  drawFit();
+  // season table by training year (Dec counts toward next year)
+  const tbl={};M.forEach(x=>{const y=x.mn===12?x.d.getFullYear()+1:x.d.getFullYear();const s=SEASON(x.mn);(tbl[s]=tbl[s]||{})[y]=((tbl[s]||{})[y]||0)+x.km;});
+  const years=[2023,2024,2025,2026];const t=$("#seasontable");const hr=t.createTHead().insertRow();["Season",...years].forEach(c=>hr.append(h("th",{textContent:c})));
+  const tb=t.createTBody();["Summer","Autumn","Winter","Spring"].forEach(s=>{const tr=tb.insertRow();tr.insertCell().innerHTML=`<span class="dot" style="background:var(${SVAR[s]});margin-right:6px"></span>${s}`;const vals=years.map(y=>Math.round(tbl[s][y]||0));const mx=Math.max(...vals);vals.forEach((v,j)=>{const td=tr.insertCell();td.textContent=v.toLocaleString("en-AU")+(s==="Spring"&&years[j]===2026?"*":"");if(v===mx)td.className="best";});});
+  const n=h("p",{textContent:"* Spring 2026 runs to 22 Nov."});n.style.cssText="font-size:13px;color:var(--muted);margin:8px 0 0";t.after(n);
+}
+function drawFit(){
+  const box=$("#fitchart");[...box.querySelectorAll("svg")].forEach(s=>s.remove());
+  const W=Math.max(320,box.clientWidth),H=W<600?280:340,m={l:40,r:40,t:14,b:30};
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Monthly km and VO2 max since September 2022"});box.prepend(svg);
+  const n=M.length,bw=(W-m.l-m.r)/n,kmMax=450,v0=54,v1=64;
+  const X=i=>m.l+i*bw,Yk=k=>m.t+(1-k/kmMax)*(H-m.t-m.b),Yv=v=>m.t+(1-(v-v0)/(v1-v0))*(H-m.t-m.b);
+  const ink=css("--muted"),line=css("--line");
+  [0,100,200,300,400].forEach(k=>{el("line",{x1:m.l,x2:W-m.r,y1:Yk(k),y2:Yk(k),stroke:line},svg);el("text",{x:m.l-6,y:Yk(k)+4,"text-anchor":"end","font-size":12,fill:ink},svg,k);});
+  [56,58,60,62,64].forEach(v=>el("text",{x:W-m.r+6,y:Yv(v)+4,"font-size":12,fill:ink},svg,v));
+  el("text",{x:m.l,y:m.t-2,"font-size":11,fill:ink},svg,"km / month");el("text",{x:W-m.r,y:m.t-2,"font-size":11,fill:ink,"text-anchor":"end"},svg,"VO2 max");
+  const tip=$("#fittip");
+  M.forEach((x,i)=>{
+    if(x.mn===1){el("text",{x:X(i)+2,y:H-10,"font-size":12,fill:ink},svg,x.d.getFullYear());el("line",{x1:X(i),x2:X(i),y1:m.t,y2:H-m.b,stroke:line,"stroke-dasharray":"3 4"},svg);}
+    const r=el("rect",{x:X(i)+1,y:Yk(x.km),width:Math.max(1,bw-2),height:Yk(0)-Yk(x.km),fill:css(SVAR[SEASON(x.mn)]),opacity:.85,rx:1.5},svg);
+    const hit=el("rect",{x:X(i),y:m.t,width:bw,height:H-m.t-m.b,fill:"transparent",tabindex:0,"aria-label":x.month+" "+Math.round(x.km)+" km"},svg);
+    const show=()=>{tip.innerHTML=`<b>${x.d.toLocaleDateString("en-AU",{month:"long",year:"numeric"})}</b> · ${SEASON(x.mn)}<br>${Math.round(x.km)} km · ${x.runs} runs${x.vo2?"<br>VO2 max "+x.vo2:""}`;const bx=box.getBoundingClientRect(),sx=bx.width/W;let L=X(i)*sx+bw*sx+8;if(L>bx.width-200)L=X(i)*sx-200;tip.style.left=Math.max(0,L)+"px";tip.style.top="10px";tip.style.opacity=1;r.setAttribute("opacity",1);};
+    const hide=()=>{tip.style.opacity=0;r.setAttribute("opacity",.85);};
+    hit.addEventListener("mouseenter",show);hit.addEventListener("focus",show);hit.addEventListener("touchstart",show,{passive:true});hit.addEventListener("mouseleave",hide);hit.addEventListener("blur",hide);
+  });
+  const pts=M.map((x,i)=>x.vo2?[X(i)+bw/2,Yv(x.vo2)]:null).filter(Boolean);
+  el("path",{d:"M"+pts.map(p=>p.join(",")).join("L"),fill:"none",stroke:css("--ink"),"stroke-width":2,"pointer-events":"none"},svg);
+  const last=pts[pts.length-1];el("circle",{cx:last[0],cy:last[1],r:4,fill:css("--ink"),"pointer-events":"none"},svg);
+  const pk=M.reduce((a,x,i)=>x.vo2&&(!a||x.vo2>M[a].vo2)?i:a,null);
+  el("text",{x:X(pk)+bw/2,y:Yv(M[pk].vo2)-8,"text-anchor":"middle","font-size":11,fill:css("--ink"),"pointer-events":"none"},svg,"peak "+M[pk].vo2);
+}
+
+// ---------- personal bests ----------
+function pbs(DATA){const pb=$("#pb");DATA.pbs.forEach(([d,t,r,dt])=>{const tr=pb.insertRow();tr.insertCell().textContent=d;tr.insertCell().textContent=t;tr.insertCell().textContent=r+" · "+D(dt).getFullYear();});}
+
+// ---------- top 5 ----------
+let t5Mode="adj";
+function top5(){
+  const seg=$("#top5-mode");
+  if(!seg.children.length)[["adj","Adjusted"],["raw","Raw"]].forEach(([k,l])=>{const b=h("button",{type:"button",textContent:l});b.onclick=()=>{t5Mode=k;top5();};seg.append(b);});
+  [...seg.children].forEach((b,i)=>b.setAttribute("aria-pressed",(i===0)===(t5Mode==="adj")));
+  $("#top5-note").textContent=t5Mode==="adj"?"Ranked by VDOT after adjusting to a flat course in cool weather, so races of any distance compare fairly.":"Ranked by VDOT from the time as run, with no allowance for hills or heat.";
+  const t=$("#top5");t.innerHTML="";
+  R.slice().sort((a,b)=>b[t5Mode]-a[t5Mode]).slice(0,5).forEach((r,i)=>{const tr=t.insertRow();
+    const c=(cls)=>{const td=tr.insertCell();if(cls)td.className=cls;return td;};
+    c("rk").textContent=i+1;
+    const ev=c();ev.innerHTML='<span class="dot" style="background:var('+catVar(r.cat)+');margin-right:6px"></span>';ev.append(r.event);ev.append(h("span",{className:"sub",textContent:fmtD(r.d,{day:"numeric",month:"short",year:"numeric"})+(t5Mode==="adj"&&(r.hill||r.heat)?" · hills +"+r.hill+"%, heat "+r.heat+"%":"")}));
+    const tm=c("tm");tm.textContent=t5Mode==="adj"?r.adj_time:r.time+(r.off?"":" *");tm.append(h("span",{className:"sub",textContent:t5Mode==="adj"?"as run "+r.time:(r.off?"official":"Garmin time")}));
+    const v=c("vd");v.append(h("b",{textContent:r[t5Mode]}));v.append(h("span",{className:"sub",textContent:"1500 ≈ "+fmt(tfor(1500,r[t5Mode]))}));
+  });
+}
+
+// ---------- race calendar ----------
+function calendar(DATA){
+  const t=$("#caltable");const head=t.createTHead().insertRow();
+  ["Date","Race","Where","Target","Status","When"].forEach(l=>{const th=h("th",{textContent:l,scope:"col"});head.append(th);});
+  const tb=t.createTBody();
+  (DATA.upcoming||[]).slice().sort((a,b)=>a.date<b.date?-1:1).forEach(r=>{
+    const d=D(r.date),days=Math.round((d-today)/864e5);const tr=tb.insertRow();if(days<0)tr.className="past";
+    [fmtD(d,{weekday:"short",day:"numeric",month:"short",year:"numeric"}),r.name,r.where,r.target,r.status||"",days<0?"done":days===0?"today":days===1?"tomorrow":days<14?days+" days":Math.round(days/7)+" weeks"].forEach((v,i)=>{const td=tr.insertCell();td.textContent=v;if(i===1)td.style.fontWeight="600";});
+  });
+  (DATA.travel||[]).forEach(x=>{const p=h("p",{});p.style.cssText="color:var(--muted);font-size:14px;margin:10px 0 0";p.textContent="Travel: "+x.where+", "+fmtD(D(x.from))+" – "+fmtD(D(x.to))+" (no track; road sessions at dawn).";t.parentNode.after(p);});
+}
+
+// ---------- tools ----------
+function tools(){
+  const g=()=>{const d=+$("#g-dist").value,t=parseTime($("#g-time").value),out=$("#g-out");out.innerHTML="";
+    if(!isFinite(t)||t<60){$("#g-err").textContent="Type a time like 4:38 or 2:21.5";return;}$("#g-err").textContent="";
+    const per=t/d;[[100,"100 m"],[200,"200 m"],[300,"300 m"],[400,"400 m (one lap)"],[600,"600 m"],[800,"800 m"],[1000,"1000 m"]].filter(([x])=>x<=d).forEach(([x,l])=>{const tr=out.insertRow();tr.insertCell().textContent=l;tr.insertCell().textContent=fmt(per*x,x<=400);});
+    const tr=out.insertRow();tr.insertCell().textContent="Pace per km";tr.insertCell().textContent=fmt(per*1000);};
+  const e=()=>{const d=+$("#e-dist").value,t=parseTime($("#e-time").value),out=$("#e-out");out.innerHTML="";
+    if(!isFinite(t)||t<60){$("#e-err").textContent="Type a time like 17:42 or 1:19:41";return;}const V=vdot(d,t);
+    if(!(V>25&&V<90)){$("#e-err").textContent="That time is outside the range the tables cover.";return;}$("#e-err").textContent="";
+    const add=(l,v)=>{const tr=out.insertRow();tr.insertCell().textContent=l;tr.insertCell().textContent=v;};
+    add("VDOT",V.toFixed(1));
+    [[800,"800 m",1],[1500,"1500 m",0],[1609.34,"Mile",0],[3000,"3000 m",0],[5000,"5K",0],[10000,"10K",0],[21097.5,"Half",0]].filter(([x])=>Math.abs(x-d)>1).forEach(([x,l,dec])=>add(l,fmt(tfor(x,V),dec)));
+    add("Easy pace /km",perKm(paceAtFrac(V,0.70))+"–"+perKm(paceAtFrac(V,0.62)));
+    add("Threshold /km",perKm(paceAtFrac(V,0.86)));
+    add("Interval (VO2) per 400",fmt(400/paceAtFrac(V,0.98)*60,1));
+    add("Repetition per 200",fmt(tfor(1609.34,V)/1609.34*200*0.985,1));};
+  ["#g-dist","#g-time"].forEach(s=>$(s).addEventListener("input",g));["#e-dist","#e-time"].forEach(s=>$(s).addEventListener("input",e));g();e();
+}
+
+fetch("data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(boot).catch(err=>{
+  document.querySelector("main").prepend(h("p",{className:"card",textContent:"The training data didn't load ("+err.message+"). Reload the page to try again."}));});
+})();
+</script>
+</body>
+</html>

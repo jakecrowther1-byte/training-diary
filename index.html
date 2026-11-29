@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Training Diary · Jake Arkwright</title>
+<title>Schedule · Training Diary · Jake Arkwright</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -155,20 +155,42 @@ table.splits td:last-child{text-align:right;font-weight:700;font-family:var(--di
 .err{color:var(--warn);font-size:14px;min-height:1.2em;margin-top:4px}
 footer{color:var(--muted);font-size:14px;padding:30px 0 50px}
 footer p{max-width:80ch}
+.pages{display:flex;gap:6px;margin-top:16px}
+.pages a{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.pages a:hover{color:var(--ink)}
+.pages a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.top5-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.top5-head h3{margin:0}
+table.top5{width:100%;border-collapse:collapse;font-size:15px}
+table.top5 td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:baseline}
+table.top5 tr:last-child td{border-bottom:0}
+table.top5 td.rk{font-family:var(--display);font-weight:700;font-size:22px;color:var(--muted);width:2em}
+table.top5 td.tm{font-family:var(--display);font-weight:700;font-size:20px;text-align:right;white-space:nowrap}
+table.top5 td.vd{text-align:right;white-space:nowrap}
+table.top5 td.vd b{font-family:var(--display);font-size:20px}
+table.top5 .sub{display:block;color:var(--muted);font-size:13px}
+.hist-strip{grid-template-columns:1.6fr 1fr}
+@media (max-width:860px){.hist-strip{grid-template-columns:1fr}}
+table.cal{min-width:640px}
+table.cal tr.past td{color:var(--muted)}
+.glance dt{color:var(--muted);font-size:13px;margin-top:8px}
+.glance dd{margin:0;font-weight:600}
 </style>
 </head>
-<body>
+<body data-page="sched">
 <header class="top">
   <div class="wrap">
     <div class="eyebrow">Jake Arkwright</div>
     <h1>Training Diary</h1>
-    <p class="lede" id="lede">Training, races and fitness since 2022, with the plan for each phase. Data from Garmin and Strava.</p>
+    <p class="lede" id="lede">Where training is now, this week's sessions, the race calendar and the plan for each phase.</p>
+    
+    <nav class="pages" aria-label="Pages"><a href="index.html" aria-current="page">Schedule</a><a href="history.html" >History</a></nav>
     <div class="phasebar" id="phasebar" aria-label="Training phases"></div>
   </div>
 </header>
 <nav class="lanes" aria-label="Sections">
   <div class="wrap">
-    <a href="#overview">Overview</a><a href="#week">This week</a><a href="#races">Races</a><a href="#plan">Plan</a><a href="#diary">Diary</a><a href="#fitness">Fitness</a><a href="#tools">Pace tools</a>
+    <a href="#overview">Overview</a><a href="#week">This week</a><a href="#calendar">Race calendar</a><a href="#plan">Plan</a><a href="#diary">Diary</a>
   </div>
 </nav>
 <main class="wrap">
@@ -183,8 +205,8 @@ footer p{max-width:80ch}
       <dl class="kv" id="cd-kv"></dl>
     </div>
     <div class="card">
-      <div class="eyebrow">Personal bests</div>
-      <table class="pbtable" id="pb"></table>
+      <div class="eyebrow">This week at a glance</div>
+      <dl class="glance" id="glance"></dl>
     </div>
     <div class="card">
       <div class="eyebrow" id="phase-eyebrow">Current phase</div>
@@ -200,16 +222,14 @@ footer p{max-width:80ch}
   <div class="week" id="weekgrid"></div>
 </section>
 
-<section id="races" aria-labelledby="h-races">
-  <div class="sec-head"><h2 id="h-races">Races, adjusted for hills and heat</h2>
-    <p>Every race on one scale (VDOT), using total activity time over the official distance. Filled dots are adjusted to a flat course in cool weather; hollow dots are the raw result.</p></div>
-  <div class="card">
-    <div class="controls" id="race-filters" role="group" aria-label="Filter races"></div>
-    <div class="chartbox" id="racechart"><div class="tip" id="racetip" role="tooltip"></div></div>
-    <div class="legend" id="race-legend"></div>
-  </div>
-  <div class="tablewrap"><table class="data" id="racetable"></table></div>
+<section id="calendar" aria-labelledby="h-calendar">
+  <div class="sec-head"><h2 id="h-calendar">Race calendar</h2><p>Races ahead, with targets. New races found in email go to you for approval first, then appear here.</p></div>
+  <div class="tablewrap"><table class="data cal" id="caltable"></table></div>
 </section>
+
+
+
+
 
 <section id="plan" aria-labelledby="h-plan">
   <div class="sec-head"><h2 id="h-plan">Plan</h2>
@@ -222,43 +242,14 @@ footer p{max-width:80ch}
   <div class="grid" id="loglist"></div>
 </section>
 
-<section id="fitness" aria-labelledby="h-fitness">
-  <div class="sec-head"><h2 id="h-fitness">Fitness and volume since 2022</h2>
-    <p>Monthly running km, coloured by season, with Garmin's VO2 max on top. Compare a season with the same season in other years.</p></div>
-  <div class="grid fit-grid">
-    <div class="card"><div class="chartbox" id="fitchart"><div class="tip" id="fittip" role="tooltip"></div></div><div class="legend" id="fit-legend"></div></div>
-    <div class="card"><h3>Km by season</h3><p style="margin:4px 0 8px;color:var(--muted);font-size:14px">Training years run Dec–Nov, so each summer stays in one year. Best in each row highlighted.</p><table class="season" id="seasontable"></table></div>
-  </div>
-</section>
 
-<section id="tools" aria-labelledby="h-tools">
-  <div class="sec-head"><h2 id="h-tools">Pace tools</h2><p>Splits for a goal time, and what any race says about every other distance.</p></div>
-  <div class="grid tools">
-    <div class="card">
-      <h3>Rep splits for a goal</h3>
-      <div class="row2" style="margin-top:10px">
-        <div><label for="g-dist">Event</label><select id="g-dist"><option value="800">800 m</option><option value="1500" selected>1500 m</option><option value="1609.34">Mile</option><option value="3000">3000 m</option><option value="5000">5000 m</option></select></div>
-        <div><label for="g-time">Goal time</label><input type="text" id="g-time" value="4:38" inputmode="decimal" autocomplete="off"></div>
-      </div>
-      <div class="err" id="g-err"></div>
-      <table class="splits" id="g-out"></table>
-    </div>
-    <div class="card">
-      <h3>Race equivalents and training paces</h3>
-      <div class="row2" style="margin-top:10px">
-        <div><label for="e-dist">Race</label><select id="e-dist"><option value="800">800 m</option><option value="1500">1500 m</option><option value="1609.34">Mile</option><option value="3000">3000 m</option><option value="5000">5K</option><option value="5600">5.6 km</option><option value="10000">10K</option><option value="14000">14 km</option><option value="21097.5" selected>Half</option></select></div>
-        <div><label for="e-time">Time</label><input type="text" id="e-time" value="1:19:41" inputmode="decimal" autocomplete="off"></div>
-      </div>
-      <div class="err" id="e-err"></div>
-      <table class="splits" id="e-out"></table>
-    </div>
-  </div>
-</section>
+
 </main>
 <footer>
   <div class="wrap">
     <p id="updated"></p>
-    <p>Hill adjustment uses each race's altitude from the Garmin FIT file (Minetti's cost-of-gradient curve, downhill benefit halved). Heat is estimated from typical conditions for the place, month and start time, then reduced by your Garmin heat acclimation on the day (assumption: 100% acclimated halves the heat cost). Times marked * are Garmin activity times; the rest are official results (parkrun, organiser or NSW Athletics). Garmin's VO2 max reads a few points above race-based VDOT, so pacing uses race times.</p>
+    
+    
   </div>
 </footer>
 
@@ -266,6 +257,7 @@ footer p{max-width:80ch}
 (function(){
 "use strict";
 const $=s=>document.querySelector(s);
+const PAGE=document.body.dataset.page;
 const NS="http://www.w3.org/2000/svg";
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const CATS=[["Track","--c-track"],["parkrun","--c-parkrun"],["10K","--c-10k"],["Half","--c-half"],["City2Surf","--c-c2s"],["JPMorgan 5.6 km","--c-jpm"]];
@@ -298,8 +290,10 @@ const fmtD=(d,opt)=>d.toLocaleDateString("en-AU",opt||{day:"numeric",month:"shor
 
 function boot(DATA){
   $("#updated").textContent="Data updated "+fmtD(D(DATA.updated),{day:"numeric",month:"long",year:"numeric"})+". Refreshed each Sunday evening by the weekly check-in.";
-  DATA.plan.sort((a,b)=>a.start<b.start?-1:1); phases(DATA); overview(DATA); week(DATA); races(DATA); plan(DATA); diary(DATA); fitness(DATA); tools();
-  window.addEventListener("resize",()=>{drawRaces();drawFit();});
+  DATA.plan.sort((a,b)=>a.start<b.start?-1:1);
+  if($("#l-plan")){$("#l-plan").href=DATA.links.plan;$("#l-diary").href=DATA.links.diary;}
+  if(PAGE==="sched"){phases(DATA); overview(DATA); week(DATA); calendar(DATA); plan(DATA); diary(DATA);}
+  else{pbs(DATA); races(DATA); top5(); fitness(DATA); tools(); window.addEventListener("resize",()=>{drawRaces();drawFit();});}
   const links=[...document.querySelectorAll("nav.lanes a")];
   const secs=links.map(a=>document.getElementById(a.hash.slice(1)));
   const onScroll=()=>{let cur=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s;});links.forEach(a=>a.classList.toggle("on",a.hash==="#"+cur.id));};
@@ -332,12 +326,12 @@ function overview(DATA){
   $("#cd-days").innerHTML=days+"<small>"+(days===1?"day":"days")+" to go</small>";
   $("#cd-name").textContent=next.name;
   const kv=$("#cd-kv");[["When",fmtD(D(next.date),{weekday:"short",day:"numeric",month:"short",year:"numeric"})],["Where",next.where],["Target",next.target],["Status",next.status||""]].forEach(([k,v])=>{kv.append(h("dt",{textContent:k}),h("dd",{textContent:v}));});
-  const pb=$("#pb");DATA.pbs.forEach(([d,t,r,dt])=>{const tr=pb.insertRow();tr.insertCell().textContent=d;tr.insertCell().textContent=t;tr.insertCell().textContent=r+" · "+D(dt).getFullYear();});
   const ph=currentPhase(DATA);$("#phase-name").textContent=ph.name;
   const tg=$("#targets");(ph.targets.length?ph.targets:DATA.targets).forEach(([k,v])=>{const tr=tg.insertRow();tr.insertCell().textContent=k;tr.insertCell().textContent=v;tr.insertCell().textContent="";});
   const i=currentWeek(DATA),w=DATA.plan[i];
   const pw=DATA.plan.filter(x=>x.phase===w.phase),pi=pw.indexOf(w);
   $("#where").textContent=ph.goal+". Week "+(pi+1)+" of "+pw.length+" · "+DATA.blocks[w.block]+".";
+  const gl=$("#glance");[["Target volume",w.km+" km"],["Key session (Thu PM)",w.thu],["Long run",w.sun]].concat(w.race?[["Racing",w.race.split(" | ").join(" · then ")]]:[]).forEach(([k,v])=>gl.append(h("dt",{textContent:k}),h("dd",{textContent:v})));
   const up=$("#cd-kv").parentNode;const later=UP.filter(r=>D(r.date)>D(next.date));
   if(later.length){const p=h("p",{});p.style.cssText="margin:12px 0 0;font-size:14px;color:var(--muted)";p.textContent="Then: "+later.map(r=>r.name+" ("+fmtD(D(r.date),{day:"numeric",month:"short"})+")").join(" · ");up.append(p);}
 }
@@ -484,6 +478,38 @@ function drawFit(){
   const last=pts[pts.length-1];el("circle",{cx:last[0],cy:last[1],r:4,fill:css("--ink"),"pointer-events":"none"},svg);
   const pk=M.reduce((a,x,i)=>x.vo2&&(!a||x.vo2>M[a].vo2)?i:a,null);
   el("text",{x:X(pk)+bw/2,y:Yv(M[pk].vo2)-8,"text-anchor":"middle","font-size":11,fill:css("--ink"),"pointer-events":"none"},svg,"peak "+M[pk].vo2);
+}
+
+// ---------- personal bests ----------
+function pbs(DATA){const pb=$("#pb");DATA.pbs.forEach(([d,t,r,dt])=>{const tr=pb.insertRow();tr.insertCell().textContent=d;tr.insertCell().textContent=t;tr.insertCell().textContent=r+" · "+D(dt).getFullYear();});}
+
+// ---------- top 5 ----------
+let t5Mode="adj";
+function top5(){
+  const seg=$("#top5-mode");
+  if(!seg.children.length)[["adj","Adjusted"],["raw","Raw"]].forEach(([k,l])=>{const b=h("button",{type:"button",textContent:l});b.onclick=()=>{t5Mode=k;top5();};seg.append(b);});
+  [...seg.children].forEach((b,i)=>b.setAttribute("aria-pressed",(i===0)===(t5Mode==="adj")));
+  $("#top5-note").textContent=t5Mode==="adj"?"Ranked by VDOT after adjusting to a flat course in cool weather, so races of any distance compare fairly.":"Ranked by VDOT from the time as run, with no allowance for hills or heat.";
+  const t=$("#top5");t.innerHTML="";
+  R.slice().sort((a,b)=>b[t5Mode]-a[t5Mode]).slice(0,5).forEach((r,i)=>{const tr=t.insertRow();
+    const c=(cls)=>{const td=tr.insertCell();if(cls)td.className=cls;return td;};
+    c("rk").textContent=i+1;
+    const ev=c();ev.innerHTML='<span class="dot" style="background:var('+catVar(r.cat)+');margin-right:6px"></span>';ev.append(r.event);ev.append(h("span",{className:"sub",textContent:fmtD(r.d,{day:"numeric",month:"short",year:"numeric"})+(t5Mode==="adj"&&(r.hill||r.heat)?" · hills +"+r.hill+"%, heat "+r.heat+"%":"")}));
+    const tm=c("tm");tm.textContent=t5Mode==="adj"?r.adj_time:r.time+(r.off?"":" *");tm.append(h("span",{className:"sub",textContent:t5Mode==="adj"?"as run "+r.time:(r.off?"official":"Garmin time")}));
+    const v=c("vd");v.append(h("b",{textContent:r[t5Mode]}));v.append(h("span",{className:"sub",textContent:"1500 ≈ "+fmt(tfor(1500,r[t5Mode]))}));
+  });
+}
+
+// ---------- race calendar ----------
+function calendar(DATA){
+  const t=$("#caltable");const head=t.createTHead().insertRow();
+  ["Date","Race","Where","Target","Status","When"].forEach(l=>{const th=h("th",{textContent:l,scope:"col"});head.append(th);});
+  const tb=t.createTBody();
+  (DATA.upcoming||[]).slice().sort((a,b)=>a.date<b.date?-1:1).forEach(r=>{
+    const d=D(r.date),days=Math.round((d-today)/864e5);const tr=tb.insertRow();if(days<0)tr.className="past";
+    [fmtD(d,{weekday:"short",day:"numeric",month:"short",year:"numeric"}),r.name,r.where,r.target,r.status||"",days<0?"done":days===0?"today":days===1?"tomorrow":days<14?days+" days":Math.round(days/7)+" weeks"].forEach((v,i)=>{const td=tr.insertCell();td.textContent=v;if(i===1)td.style.fontWeight="600";});
+  });
+  (DATA.travel||[]).forEach(x=>{const p=h("p",{});p.style.cssText="color:var(--muted);font-size:14px;margin:10px 0 0";p.textContent="Travel: "+x.where+", "+fmtD(D(x.from))+" – "+fmtD(D(x.to))+" (no track; road sessions at dawn).";t.parentNode.after(p);});
 }
 
 // ---------- tools ----------

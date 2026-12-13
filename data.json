@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-12-13",
  "athlete": "Jake Arkwright",
  "monthly": [
   {
@@ -722,8 +722,7 @@
    "max_hr": 193,
    "acc": 1,
    "off": true,
-   "src": "parkrun results email",
-   "pb": true
+   "src": "parkrun results email"
   },
   {
    "date": "2024-05-19",
@@ -1187,8 +1186,7 @@
    "max_hr": 189,
    "acc": 0,
    "off": true,
-   "src": "parkrun results email",
-   "pb": true
+   "src": "parkrun results email"
   },
   {
    "date": "2026-08-09",
@@ -1259,6 +1257,30 @@
    "acc": 12,
    "off": true,
    "src": "NSW Athletics official",
+   "pb": true
+  },
+  {
+   "date": "2026-12-11",
+   "event": "SOPAC track 5000",
+   "cat": "Track",
+   "dist_km": 5.0,
+   "time": "17:36",
+   "pace": "3:31",
+   "climb": 0,
+   "hill": 0.0,
+   "temp": 19.3,
+   "dew": 15.5,
+   "heat": 1.7,
+   "adj_time": "17:19",
+   "raw": 57.8,
+   "adj": 58.9,
+   "eq1500": "4:40",
+   "eq5k": "17:19",
+   "avg_hr": 175,
+   "max_hr": 189,
+   "acc": null,
+   "off": true,
+   "src": "SOP 5km results (organiser email)",
    "pb": true
   }
  ],
@@ -1708,9 +1730,9 @@
   ],
   [
    "5K",
-   "17:40",
-   "parkrun, equalled Mar 2024 PB",
-   "2026-07-25"
+   "17:36",
+   "SOPAC track 5000",
+   "2026-12-11"
   ],
   [
    "5.6 km",
@@ -1858,7 +1880,7 @@
    "name": "SOPAC track 5000",
    "where": "SOPAC · 6:15am",
    "target": "17:25–17:45",
-   "status": "approved"
+   "status": "done: 17:36 PB"
   },
   {
    "date": "2026-12-19",
@@ -1938,6 +1960,27 @@
     "Calendar (approved 29 Nov): Bali 24 Dec – 3 Jan: road versions of the sessions at dawn, no track",
     "Calendar (approved 29 Nov): Added 1500s from the NSW Athletics post-Christmas grid: Milers 21 Jan and 4 Feb (Bankstown), Hunter Super Meet 24 Jan (optional), Albie Thomas Mile 20 Feb",
     "Calendar (approved 29 Nov): Tentative: NSW 5000m Championship Sat 30 Jan, SOPAC"
+   ]
+  },
+  {
+   "week": "2026-11-30",
+   "km": 57.4,
+   "note": "Block 1, week 2",
+   "items": [
+    "Tue: Delta (6.8 km session)",
+    "Thu: track session, 4.9 km on the track in 34 min (the 300s)",
+    "Sun: long run 17.5 km in 1:30"
+   ]
+  },
+  {
+   "week": "2026-12-07",
+   "km": 55.2,
+   "note": "Block 1, week 3 · race week",
+   "items": [
+    "Fri 11 Dec: SOPAC track 5000 in 17:36 (organiser's result, Garmin agrees). New 5K PB, 4 s under the 17:40 parkruns, and inside the 17:25–17:45 target. 3:31/km, avg HR 175, max 189",
+    "Adjusted for an estimated 19°C, humid morning: about 17:19 flat and cool, VDOT 58.9. That's worth about 4:40 for 1500, the fast end of the 4:40–4:44 target for Milers III on Saturday",
+    "Thursday was a rest day instead of the pre-race 200s. Fine before a race",
+    "Sun: long run 16.1 km in 1:25"
    ]
   }
  ],

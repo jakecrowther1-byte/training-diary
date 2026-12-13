@@ -8,3 +8,7 @@ An ongoing training diary: the current plan by phase (2026/27 track season, then
 - `data.json` holds the data. The Sunday check-in updates it each week. New races and schedule changes only appear here after Jake approves them.
 
 Race times are total activity time over the official distance. Hill adjustments come from Garmin FIT altitude data; heat is estimated from typical conditions until recorded weather is filled in.
+
+## Editing the pages
+
+`index.html` (Schedule) and `history.html` (History) are generated. Edit `build/src.html`, then run `python3 build/build.py`. The data lives in `data.json`.

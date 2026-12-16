@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-16",
  "athlete": "Jake Arkwright",
  "monthly": [
   {
@@ -304,9 +304,15 @@
   },
   {
    "month": "2026-11",
-   "km": 174.4,
-   "runs": 29,
+   "km": 197.4,
+   "runs": 32,
    "vo2": 62.3
+  },
+  {
+   "month": "2026-12",
+   "km": 105.1,
+   "runs": 18,
+   "vo2": null
   }
  ],
  "races": [
@@ -1221,19 +1227,20 @@
    "pace": "3:28",
    "climb": 1,
    "hill": 0.0,
-   "temp": 22.1,
-   "dew": 11.0,
-   "heat": 1.2,
-   "adj_time": "10:15",
+   "temp": 23.9,
+   "dew": 15.9,
+   "heat": 2.6,
+   "adj_time": "10:07",
    "raw": 56.4,
-   "adj": 57.2,
-   "eq1500": "4:47",
-   "eq5k": "17:46",
+   "adj": 58.0,
+   "eq1500": "4:43",
+   "eq5k": "17:32",
    "avg_hr": 177,
    "max_hr": 191,
    "acc": 17,
    "off": false,
-   "src": "Garmin activity time (official result not found yet)"
+   "src": "Garmin activity time (official result not found yet)",
+   "wx": "measured"
   },
   {
    "date": "2026-11-19",
@@ -1244,20 +1251,21 @@
    "pace": "3:02",
    "climb": 3,
    "hill": 0.0,
-   "temp": 20.7,
-   "dew": 13.5,
-   "heat": 1.5,
-   "adj_time": "2:23.8",
+   "temp": 22.8,
+   "dew": 16.4,
+   "heat": 2.4,
+   "adj_time": "2:22.4",
    "raw": 56.9,
-   "adj": 57.9,
-   "eq1500": "4:44",
-   "eq5k": "17:35",
+   "adj": 58.5,
+   "eq1500": "4:41",
+   "eq5k": "17:25",
    "avg_hr": 163,
    "max_hr": 183,
    "acc": 12,
    "off": true,
    "src": "NSW Athletics official",
-   "pb": true
+   "pb": true,
+   "wx": "measured"
   },
   {
    "date": "2026-12-11",
@@ -1268,20 +1276,21 @@
    "pace": "3:31",
    "climb": 0,
    "hill": 0.0,
-   "temp": 19.3,
-   "dew": 15.5,
-   "heat": 1.7,
-   "adj_time": "17:19",
+   "temp": 16.1,
+   "dew": 15.1,
+   "heat": 1.0,
+   "adj_time": "17:25",
    "raw": 57.8,
-   "adj": 58.9,
-   "eq1500": "4:40",
-   "eq5k": "17:19",
+   "adj": 58.5,
+   "eq1500": "4:42",
+   "eq5k": "17:25",
    "avg_hr": 175,
    "max_hr": 189,
    "acc": null,
    "off": true,
-   "src": "SOP 5km results (organiser email)",
-   "pb": true
+   "src": "SOP 5km results (organiser email); weather from Garmin",
+   "pb": true,
+   "wx": "measured"
   }
  ],
  "plan": [
@@ -1338,7 +1347,7 @@
    "end": "2026-12-20",
    "km": "~45",
    "tue": "Delta cut to ¾",
-   "thu": "4 × 300 @ 56 s · 3 min walk + 2 × 150 relaxed fast",
+   "thu": "4 × 300 @ 56 s · 3 min walk + 2 × 150 relaxed fast. Heat (30°C forecast): walks 3:30, or start when HR < 125, whichever is later; keep the 56 s",
    "sun": "Easy 40 min",
    "note": "Race week.",
    "race": "Sat 19 Dec · Milers III 1500, The Crest · target 4:40–4:44",
@@ -1350,33 +1359,37 @@
    "block": 2,
    "start": "2026-12-21",
    "end": "2026-12-27",
-   "km": "~60",
-   "tue": "Delta, or 7 × 4 min @ 3:32–3:38/km, 75 s rest",
-   "thu": "Hills moved to Wed 23 Dec: 10 × 45 s hard uphill · walk down + 4 × 100 strides",
-   "sun": "Long 80 min in Bali before 6:30am, by feel (heat: run on HR, not pace)",
-   "note": "Bali from 24 Dec. Run at dawn; humidity makes paces about 10–20 s/km slower at the same effort.",
-   "gym": "Mon A · Thu B (AM)",
+   "km": "~50",
+   "tue": "Longer: Delta, or 5 × 1.6 km @ 3:35–3:40/km · 90 s walk/stand",
+   "thu": "Thu 24 Dec: fly SYD → Bali 11:10. Easy 20–30 min shakeout",
+   "sun": "Long 70–75 min at dawn, easy by HR (under ~150)",
+   "note": "Bali from 24 Dec. Two workouts a week continue: Tuesday longer, Saturday quicker. 29°C at dawn: walk or stand every recovery, and start the next rep only when HR is under ~125. Pace by effort; 5–10 s/km slower than in Sydney is fine.",
+   "gym": "Mon A (Sydney) · hotel gym B if there is one",
    "phase": "track26",
-   "thuSub": "Thu 24 Dec: fly SYD → Bali 11:10. Rest or 20 min shakeout",
+   "thuSub": "Quicker workout moves to Sat 26 Dec in Bali",
    "days": {
     "2": {
-     "what": "Hills: 10 × 45 s hard uphill · walk down + 4 × 100 strides",
-     "sub": "Moved from Thursday (flight day)",
-     "key": 1
+     "what": "Easy 50 min",
+     "sub": "Sydney"
     },
     "3": {
      "what": "Travel: SYD → Bali (11:10)",
-     "sub": "Rest or 20 min shakeout",
+     "sub": "Easy 20–30 min shakeout",
      "key": 0,
      "heat": false
     },
+    "4": {
+     "what": "Christmas: easy 40 min or rest",
+     "sub": "Bali · dawn"
+    },
     "5": {
-     "what": "Easy 40–50 min at dawn",
-     "sub": "Bali · hydrate"
+     "what": "Quicker: 3 × (4 × 45 s fast, ~3:00–3:05/km effort, 75 s walk) · 4 min stand between sets + 4 strides",
+     "sub": "Bali · dawn, flat road or path · 29°C at dawn: walk or stand every recovery, and start the next rep only when HR is under ~125. Pace by effort; 5–10 s/km slower than in Sydney is fine",
+     "key": 1
     },
     "6": {
-     "what": "Long 80 min before 6:30am",
-     "sub": "Bali · by HR, not pace"
+     "what": "Long 70–75 min at dawn",
+     "sub": "Bali · easy, HR under ~150"
     }
    }
   },
@@ -1384,33 +1397,41 @@
    "block": 2,
    "start": "2026-12-28",
    "end": "2027-01-03",
-   "km": "~55",
-   "tue": "Road (Bali, dawn): 6 × 3 min @ 10K effort (HR 170–175), 90 s walk",
-   "thu": "Road (Bali, dawn): 5 × 3 min @ 3:20–3:30/km effort · 2 min stand/walk. Heat: go by HR, cut to 4 if HR won't drop under 130",
+   "km": "~50",
+   "tue": "Longer (Bali, dawn): 5 × 5 min @ 3:35–3:45/km effort (HR 165–172) · 90 s walk/stand, 2 min if HR won't drop under 125",
+   "thu": "Quicker (Bali, dawn): 2 × (6 × 1 min @ 3:00–3:05/km effort, 2 min walk) · 4 min stand between sets",
    "sun": "Sun 3 Jan: land 08:10 after the red-eye. Rest, or easy 30 min in the evening",
-   "note": "Bali until 2 Jan. No track. Long run moves to Saturday morning before the night flight.",
-   "gym": "Mon A · Thu B (AM)",
+   "note": "Bali until 2 Jan. No track. 29°C at dawn: walk or stand every recovery, and start the next rep only when HR is under ~125. Pace by effort; 5–10 s/km slower than in Sydney is fine. Long run moves to Saturday before the night flight.",
+   "gym": "Hotel gym A and B if there is one, else skip",
    "phase": "track26",
-   "thuSub": "Hotel gym B if there is one, else skip",
+   "thuSub": "Bali · flat road or path · hotel gym B if there is one",
    "days": {
     "0": {
      "what": "Easy 40 min at dawn",
-     "sub": "Hotel gym A if available"
+     "sub": "Bali · hotel gym A if available"
     },
     "1": {
-     "what": "Road: 6 × 3 min @ 10K effort, 90 s walk",
-     "sub": "Bali · dawn",
+     "what": "Longer: 5 × 5 min @ 3:35–3:45/km effort, 90 s walk/stand",
+     "sub": "Bali · dawn · HR 165–172 on the reps; 2 min recovery if HR won't drop under 125",
      "key": 1
     },
+    "2": {
+     "what": "Easy 45 min at dawn",
+     "sub": "Bali"
+    },
     "3": {
-     "what": "Road: 5 × 3 min @ 3:20–3:30/km effort, 2 min stand/walk",
-     "sub": "Bali · dawn · go by HR",
+     "what": "Quicker: 2 × (6 × 1 min @ 3:00–3:05/km effort, 2 min walk) · 4 min stand between sets",
+     "sub": "Bali · dawn · 29°C at dawn: walk or stand every recovery, and start the next rep only when HR is under ~125. Pace by effort; 5–10 s/km slower than in Sydney is fine",
      "key": 1,
      "heat": false
     },
+    "4": {
+     "what": "New Year's Day: rest",
+     "sub": ""
+    },
     "5": {
-     "what": "Long 85 min at dawn",
-     "sub": "Bali · fly home 23:25"
+     "what": "Long 80 min at dawn",
+     "sub": "Bali · easy by HR · fly home 23:25"
     },
     "6": {
      "what": "Travel day (land 08:10)",
@@ -1422,27 +1443,67 @@
    "block": 2,
    "start": "2027-01-04",
    "end": "2027-01-10",
-   "km": "~70",
+   "km": "~62",
    "tue": "Delta",
    "thu": "6 × 400 @ 72–73 s · 90 s stand (2 min if 28°C+) + 4 × 200 @ 34 s · 200 m walk",
-   "sun": "Long 95 min",
-   "note": "Biggest week of the season. Keep Mon–Tue easy after the red-eye; Delta at ¾ if flat.",
+   "sun": "Sun 10 Jan: long 85 min in Perth at dawn (cooler and drier than Bali, but hot by 9am)",
+   "note": "Back from Bali Sunday. Keep Mon–Tue easy after the red-eye; Delta at ¾ if flat. Fly to Perth on Saturday 9 Jan.",
    "gym": "Mon A · Thu B (AM)",
    "phase": "track26",
-   "thuSub": null
+   "thuSub": null,
+   "days": {
+    "5": {
+     "what": "Travel: Sydney → Perth",
+     "sub": "Easy 30–40 min if time"
+    },
+    "6": {
+     "what": "Long 85 min at dawn",
+     "sub": "Perth · flat river paths"
+    }
+   }
   },
   {
    "block": 2,
    "start": "2027-01-11",
    "end": "2027-01-17",
-   "km": "~60",
-   "tue": "Delta",
-   "thu": "3 × (400 @ 72, 200 @ 34) · 4 min walk between",
-   "sun": "Long 80 min",
-   "note": "No 1500 on in Sydney this week. Sharpen for the Milers on 21 Jan.",
-   "gym": "Mon A · Thu B (AM)",
+   "km": "~55",
+   "tue": "Longer (Perth, dawn): 3 × 2 km @ 3:35–3:42/km · 2 min walk/stand",
+   "thu": "Quicker moves to Sat 16 Jan in Sydney: 3 × (400 @ 72, 200 @ 34) · 4 min walk between",
+   "sun": "Long 75 min",
+   "note": "Perth until Thu 14 Jan. Tuesday's workout on the flat Swan River paths at dawn. The track session moves to Saturday, five days before the Milers.",
+   "gym": "Hotel gym A if available · Thu B skipped (travel)",
    "phase": "track26",
-   "thuSub": null
+   "thuSub": "Thu 14 Jan: fly Perth → Sydney. Easy 30 min or rest",
+   "days": {
+    "0": {
+     "what": "Easy 45 min at dawn",
+     "sub": "Perth · hotel gym A if available"
+    },
+    "1": {
+     "what": "Longer: 3 × 2 km @ 3:35–3:42/km, 2 min walk/stand",
+     "sub": "Perth · dawn, Swan River path",
+     "key": 1
+    },
+    "2": {
+     "what": "Easy 40–50 min at dawn",
+     "sub": "Perth"
+    },
+    "3": {
+     "what": "Travel: Perth → Sydney",
+     "sub": "Easy 30 min or rest",
+     "key": 0,
+     "heat": false
+    },
+    "4": {
+     "what": "Rest",
+     "sub": ""
+    },
+    "5": {
+     "what": "Quicker: 3 × (400 @ 72, 200 @ 34) · 4 min walk between",
+     "sub": "Track · stand/walk recoveries, +30 s at 28°C+",
+     "key": 1
+    }
+   }
   },
   {
    "block": 3,
@@ -1451,12 +1512,12 @@
    "km": "~50",
    "tue": "Delta at ¾",
    "thu": "Race: Milers 1500, Bankstown · target 4:38–4:42",
-   "sun": "If not racing Hunter: Long 75 min",
-   "note": "Two 1500s three days apart. Race both only if Thursday feels good; Hunter means a ~2 h drive each way.",
+   "sun": "Long 75 min",
+   "note": "Milers 1500 on Thursday, then the usual long run on Sunday.",
    "gym": "Mon A · Thu B (AM)",
    "phase": "track26",
    "thuSub": "No gym today · morning easy 20 min optional",
-   "race": "Thu 21 Jan · Milers 1500, Bankstown · target 4:38–4:42 | Sun 24 Jan · Hunter Super Meet 1500, Glendale (optional) · target 4:38–4:42",
+   "race": "Thu 21 Jan · Milers 1500, Bankstown · target 4:38–4:42",
    "days": {}
   },
   {
@@ -1465,27 +1526,26 @@
    "end": "2027-01-31",
    "km": "~50",
    "tue": "Delta",
-   "thu": "Pre-race: 5 × 400 @ 82–84 s · 1 min stand + 2 × 200 relaxed",
-   "sun": "Easy 45 min",
-   "note": "Tentative: decide after the 11 Dec 5000. Target refines from that result.",
+   "thu": "5 × 400 @ 72–73 s · 2 min stand (2:30 if 28°C+) + 4 × 200 @ 34 s · 200 m walk",
+   "sun": "Long 80 min, last 15 min at 3:45–3:55/km",
+   "note": "No race this week. Sharpen for the Milers on 4 Feb; Sunday's long run finishes at 10K-ish effort for SunRun.",
    "gym": "Mon A · Thu B (AM)",
    "phase": "track26",
-   "thuSub": "Gym B light (no heavy lower body) · short track PM",
-   "race": "Sat 30 Jan · NSW 5000m Championship, SOPAC (tentative) · target 17:10–17:35"
+   "thuSub": null
   },
   {
    "block": 3,
    "start": "2027-02-01",
    "end": "2027-02-07",
    "km": "~50",
-   "tue": "Delta at ¾",
+   "tue": "Delta at ¾ (longer workout, kept short)",
    "thu": "Race: Milers 1500, Bankstown · target 4:36–4:40",
    "sun": "Easy 40 min",
-   "note": "Busy week: SunRun is two days after the Milers. Treat SunRun as a hard tempo, not an all-out race, unless you skip the Milers.",
+   "note": "Both races count. Milers first, then SunRun raced properly two days later: rest Friday, start controlled because of the hills and heat.",
    "gym": "Mon A · Thu B (AM)",
    "phase": "track26",
    "thuSub": "No gym today",
-   "race": "Thu 4 Feb · Milers 1500, Bankstown · target 4:36–4:40 | Sat 6 Feb · SunRun 10K, Dee Why",
+   "race": "Thu 4 Feb · Milers 1500, Bankstown · target 4:36–4:40 | Sat 6 Feb · SunRun 10K, Dee Why · target 38:00–38:40",
    "days": {
     "4": {
      "what": "Rest",
@@ -1783,28 +1843,38 @@
  ],
  "this_week_done": [
   {
-   "date": "2026-11-23",
-   "what": "Easy 4.08 km + 3.75 km",
+   "date": "2026-12-07",
+   "what": "Easy 3.84 km + 4.31 km",
    "source": "Garmin"
   },
   {
-   "date": "2026-11-24",
-   "what": "Delta: 7.38 km in 31:07, ~1:33 on @ 3:23–3:29/km / ~1:42 float @ 3:45–3:53 (HR to 184) + 4.5 km warm-up/cool-down",
+   "date": "2026-12-08",
+   "what": "Delta: 6 × 1 km @ 3:27–3:37/km, ~75 s walk/stand, HR max 175, 17.8°C · 13.0 km total",
    "source": "Garmin"
   },
   {
-   "date": "2026-11-25",
-   "what": "Easy 9.89 km (51:40)",
+   "date": "2026-12-09",
+   "what": "Easy 8.09 km (46:24)",
    "source": "Garmin"
   },
   {
-   "date": "2026-11-26",
-   "what": "No run (track session moved to Friday)",
+   "date": "2026-12-10",
+   "what": "Rest (pre-race)",
    "source": "Garmin"
   },
   {
-   "date": "2026-11-27",
-   "what": "10 × 200 avg 36.7 s (34.8–37.8), ~2:14 walks, 22°C · 10.06 km total",
+   "date": "2026-12-11",
+   "what": "SOPAC track 5000: 17:36 PB, 3:31/km, HR 175 avg / 189 max · 9.8 km with warm-up and cool-down",
+   "source": "Garmin"
+  },
+  {
+   "date": "2026-12-12",
+   "what": "Rest",
+   "source": "Garmin"
+  },
+  {
+   "date": "2026-12-13",
+   "what": "Long run 16.13 km (1:24:56)",
    "source": "Garmin"
   }
  ],
@@ -1897,20 +1967,6 @@
    "status": "planned"
   },
   {
-   "date": "2027-01-24",
-   "name": "Hunter Super Meet · 1500",
-   "where": "Glendale (Sun)",
-   "target": "4:38–4:42",
-   "status": "optional"
-  },
-  {
-   "date": "2027-01-30",
-   "name": "NSW 5000m Championship",
-   "where": "SOPAC",
-   "target": "17:10–17:35",
-   "status": "tentative"
-  },
-  {
    "date": "2027-02-04",
    "name": "Milers · 1500",
    "where": "Bankstown (Thu)",
@@ -1921,8 +1977,8 @@
    "date": "2027-02-06",
    "name": "SunRun 10K",
    "where": "Dee Why",
-   "target": "hard tempo effort",
-   "status": "approved"
+   "target": "38:00–38:40 (raced)",
+   "status": "entered"
   },
   {
    "date": "2027-02-20",
@@ -1977,10 +2033,19 @@
    "km": 55.2,
    "note": "Block 1, week 3 · race week",
    "items": [
-    "Fri 11 Dec: SOPAC track 5000 in 17:36 (organiser's result, Garmin agrees). New 5K PB, 4 s under the 17:40 parkruns, and inside the 17:25–17:45 target. 3:31/km, avg HR 175, max 189",
-    "Adjusted for an estimated 19°C, humid morning: about 17:19 flat and cool, VDOT 58.9. That's worth about 4:40 for 1500, the fast end of the 4:40–4:44 target for Milers III on Saturday",
-    "Thursday was a rest day instead of the pre-race 200s. Fine before a race",
-    "Sun: long run 16.1 km in 1:25"
+    "Fri 11 Dec: SOPAC track 5000 in 17:36 (official result). New 5K PB and inside the 17:25–17:45 target. 3:31/km, avg HR 175, max 189",
+    "Weather now measured (Garmin): 16°C, 94% humidity, 1.0% heat. About 17:25 flat and cool, VDOT 58.5: worth about 4:42 for 1500, mid-target for Milers III",
+    "Tue Delta: 6 × 1 km at 3:27–3:37/km, ~75 s recoveries, HR max 175. Faster each rep",
+    "Thursday and Saturday rest around the race. Sun: long run 16.1 km in 1:25",
+    "55.2 km, down 4% on the week before. Race week next: ~45 km"
+   ]
+  },
+  {
+   "week": "2026-12-14",
+   "km": null,
+   "note": "Race week (in progress)",
+   "items": [
+    "Plan updated 16 Dec: two workouts every week (a longer one at 3:30–3:45/km, a quicker one for the track), Bali sessions rewritten for 29°C dawns with walk/stand recoveries, Perth 9–14 Jan added, and SunRun is now raced (target 38:00–38:40)"
    ]
   }
  ],
@@ -1990,6 +2055,12 @@
    "to": "2027-01-03",
    "where": "Bali",
    "note": "GA0715 out 24 Dec 11:10; back 2 Jan 23:25, lands 3 Jan 08:10"
+  },
+  {
+   "from": "2027-01-09",
+   "to": "2027-01-14",
+   "where": "Perth",
+   "note": "Workouts at dawn on the river paths"
   }
  ]
 }

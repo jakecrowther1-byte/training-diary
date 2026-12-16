@@ -1361,12 +1361,12 @@
    "end": "2026-12-27",
    "km": "~50",
    "tue": "Longer: Delta, or 5 × 1.6 km @ 3:35–3:40/km · 90 s walk/stand",
-   "thu": "Thu 24 Dec: fly SYD → Bali 11:10. Easy 20–30 min shakeout",
+   "thu": "Sat 26 Dec (Bali, dawn): 3 × (4 × 45 s fast, ~3:00–3:05/km effort, 75 s walk) · 4 min stand between sets",
    "sun": "Long 70–75 min at dawn, easy by HR (under ~150)",
    "note": "Bali from 24 Dec. Two workouts a week continue: Tuesday longer, Saturday quicker. 29°C at dawn: walk or stand every recovery, and start the next rep only when HR is under ~125. Pace by effort; 5–10 s/km slower than in Sydney is fine.",
    "gym": "Mon A (Sydney) · hotel gym B if there is one",
    "phase": "track26",
-   "thuSub": "Quicker workout moves to Sat 26 Dec in Bali",
+   "thuSub": "Thu 24 Dec is the flight to Bali (11:10): easy 20–30 min shakeout",
    "days": {
     "2": {
      "what": "Easy 50 min",
@@ -1391,7 +1391,8 @@
      "what": "Long 70–75 min at dawn",
      "sub": "Bali · easy, HR under ~150"
     }
-   }
+   },
+   "thuLabel": "Quicker workout · Sat 26 Dec (Bali)"
   },
   {
    "block": 2,
@@ -1437,7 +1438,8 @@
      "what": "Travel day (land 08:10)",
      "sub": "Rest, or easy 30 min in the evening"
     }
-   }
+   },
+   "thuLabel": "Quicker workout · Thursday (Bali, dawn)"
   },
   {
    "block": 2,
@@ -1503,7 +1505,8 @@
      "sub": "Track · stand/walk recoveries, +30 s at 28°C+",
      "key": 1
     }
-   }
+   },
+   "thuLabel": "Quicker workout · Sat 16 Jan (Sydney track)"
   },
   {
    "block": 3,

@@ -495,7 +495,7 @@ function plan(DATA){
     row.append(h("div",{},[h("div",{className:"dates",textContent:fmtD(D(w.start))+" – "+fmtD(D(w.end))}),i===cur?h("span",{className:"chip now",textContent:"This week"}):""]));
     row.append(h("div",{className:"km",textContent:w.km+" km"}));
     const cell=(cls,lab,txt)=>{const d=h("div",{className:cls});d.append(h("span",{className:"lab",textContent:lab}),document.createTextNode(txt));return d;};
-    row.append(cell("tue","Tuesday · gym "+(w.gym||""),w.tue));row.append(cell("thu",w.phase==="track26"?"Thursday track (PM)":"Thursday key session",w.thu));row.append(cell("sun","Sunday",w.sun+(w.note?" · "+w.note:"")));
+    row.append(cell("tue","Tuesday · gym "+(w.gym||""),w.tue));row.append(cell("thu",w.thuLabel||(w.phase==="track26"?"Thursday track (PM)":"Thursday key session"),w.thu));row.append(cell("sun","Sunday",w.sun+(w.note?" · "+w.note:"")));
     if(w.race){const r=h("div",{className:"racel"});w.race.split(" | ").forEach(x=>r.append(h("span",{className:"chip race",textContent:x})));row.append(r);}
     wrap.append(row);
   });
